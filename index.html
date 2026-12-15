@@ -8,22 +8,31 @@
    <meta name="apple-mobile-web-app-capable" content="yes">
    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
    <meta name="description"
-      content="Guía maestra responsiva en español de Anycubic Slicer Next para Anycubic Kobra X y ACE 2 Pro.">
-   <title>Guía Maestra Anycubic Slicer Next — Kobra X + ACE 2 Pro</title>
+      content="Guía maestra v5 en español de Anycubic Slicer Next para Anycubic Kobra X y ACE 2 Pro con numeración X.Y, encabezados fijos y alternancia de tonos Azul Maya.">
+   <title>Guía Maestra Anycubic Slicer Next v5 — Kobra X + ACE 2 Pro (Enfoque PLA)</title>
    <link rel="icon" href="kobra.ico" type="image/x-icon">
 
    <style>
       :root {
-         --maya-primary: #3b82b6;
-         --maya-deep: #1e4b70;
+         /* Paleta Azul Maya - Tono Impar (Azul Maya Cielo / Clásico) */
+         --odd-primary: #3b82b6;
+         --odd-deep: #1e4b70;
+         --odd-bg: #ffffff;
+         --odd-tint: #f2f8fd;
+         --odd-soft: #e3f1fc;
+         --odd-border: #bddaf2;
+
+         /* Paleta Azul Maya - Tono Par (Azul Maya Profundo / Turquesa Pizarra) */
+         --even-primary: #1c6b8c;
+         --even-deep: #124861;
+         --even-bg: #f6fbfd;
+         --even-tint: #e8f4f8;
+         --even-soft: #d6ecf2;
+         --even-border: #a8d4e2;
+
          --maya-dark: #102a40;
-         --maya-light: #5ea3d6;
-         --maya-soft: #ebf4fb;
-         --maya-tint: #f4f9fd;
-         --maya-border: #c5dcf0;
-         --ink: #162430;
-         --muted: #506475;
-         --panel: #ffffff;
+         --ink: #14222e;
+         --muted: #4b6072;
          --green: #187958;
          --green-soft: #eaf7f2;
          --amber: #b87414;
@@ -33,6 +42,7 @@
          --safe-bottom: env(safe-area-inset-bottom, 0px);
          --safe-left: env(safe-area-inset-left, 0px);
          --safe-right: env(safe-area-inset-right, 0px);
+         --mobile-bar-h: 56px;
       }
 
       * {
@@ -42,22 +52,21 @@
 
       html {
          scroll-behavior: smooth;
-         scroll-padding-top: 76px
+         scroll-padding-top: 115px
       }
 
       body {
          margin: 0;
-         background: linear-gradient(180deg, #e5f0f9 0%, var(--maya-tint) 240px, #f6fafd 100%);
+         background: linear-gradient(180deg, #e2effa 0%, #f3f9fd 260px, #f5fafd 100%);
          color: var(--ink);
          font: 16px/1.64 system-ui, -apple-system, "SF Pro Text", "Segoe UI", Roboto, Arial, sans-serif;
-         padding-bottom: calc(24px + var(--safe-bottom));
-         overflow-x: hidden;
+         padding-bottom: calc(28px + var(--safe-bottom));
       }
 
       header {
-         background: linear-gradient(135deg, var(--maya-dark) 0%, var(--maya-deep) 55%, var(--maya-primary) 100%);
+         background: linear-gradient(135deg, var(--maya-dark) 0%, #1d4c73 55%, #3b82b6 100%);
          color: #fff;
-         padding: calc(36px + var(--safe-top)) calc(20px + var(--safe-right)) 34px calc(20px + var(--safe-left));
+         padding: calc(34px + var(--safe-top)) calc(20px + var(--safe-right)) 32px calc(20px + var(--safe-left));
          border-bottom: 6px solid #79bce8;
          box-shadow: 0 4px 20px rgba(16, 42, 64, 0.18);
       }
@@ -65,7 +74,7 @@
       header .wrap,
       main,
       footer {
-         max-width: 1240px;
+         max-width: 1260px;
          margin: auto
       }
 
@@ -78,24 +87,24 @@
       }
 
       h1 {
-         font-size: clamp(1.85rem, 5vw, 3.3rem);
+         font-size: clamp(1.85rem, 5vw, 3.2rem);
          line-height: 1.1;
          margin: .45rem 0 .85rem;
          letter-spacing: -0.025em;
       }
 
       header p {
-         max-width: 840px;
+         max-width: 860px;
          color: #e4f1fb;
          margin: .5rem 0;
-         font-size: clamp(0.96rem, 2.2vw, 1.06rem);
+         font-size: clamp(0.95rem, 2.2vw, 1.05rem);
       }
 
       .meta {
          display: flex;
          flex-wrap: wrap;
          gap: 8px;
-         margin-top: 20px
+         margin-top: 18px
       }
 
       .pill {
@@ -112,12 +121,13 @@
          display: none;
          position: sticky;
          top: 0;
-         z-index: 100;
-         background: rgba(16, 42, 64, 0.94);
+         z-index: 120;
+         height: var(--mobile-bar-h);
+         background: rgba(16, 42, 64, 0.96);
          backdrop-filter: blur(12px);
          -webkit-backdrop-filter: blur(12px);
-         border-bottom: 1px solid rgba(168, 216, 248, 0.28);
-         padding: 10px calc(12px + var(--safe-right)) 10px calc(12px + var(--safe-left));
+         border-bottom: 1px solid rgba(168, 216, 248, 0.3);
+         padding: 9px calc(12px + var(--safe-right)) 9px calc(12px + var(--safe-left));
       }
 
       .mobile-scroll {
@@ -137,25 +147,25 @@
          background: rgba(255, 255, 255, 0.12);
          color: #f2f9ff;
          text-decoration: none;
-         font-size: .84rem;
+         font-size: .83rem;
          font-weight: 600;
-         padding: 8px 13px;
+         padding: 7px 13px;
          border-radius: 99px;
          border: 1px solid rgba(168, 216, 248, 0.3);
          white-space: nowrap;
-         min-height: 38px;
+         min-height: 36px;
          display: inline-flex;
          align-items: center;
       }
 
       .mobile-scroll a:active {
-         background: var(--maya-primary);
+         background: #3b82b6;
          color: #fff;
       }
 
       main {
          display: grid;
-         grid-template-columns: 270px minmax(0, 1fr);
+         grid-template-columns: 275px minmax(0, 1fr);
          gap: 26px;
          padding: 26px calc(18px + var(--safe-right)) 60px calc(18px + var(--safe-left));
       }
@@ -164,8 +174,8 @@
          align-self: start;
          position: sticky;
          top: 18px;
-         background: var(--panel);
-         border: 1px solid var(--maya-border);
+         background: #fff;
+         border: 1px solid var(--odd-border);
          border-radius: 16px;
          padding: 18px;
          box-shadow: var(--shadow);
@@ -176,11 +186,11 @@
       nav strong {
          display: block;
          margin-bottom: 10px;
-         color: var(--maya-deep);
+         color: var(--odd-deep);
          font-size: .9rem;
          text-transform: uppercase;
          letter-spacing: .06em;
-         border-bottom: 2px solid var(--maya-soft);
+         border-bottom: 2px solid var(--odd-soft);
          padding-bottom: 6px;
       }
 
@@ -190,13 +200,13 @@
          border-radius: 8px;
          color: #2b4154;
          text-decoration: none;
-         font-size: .9rem;
+         font-size: .89rem;
          transition: all .15s ease;
       }
 
       nav a:hover {
-         background: var(--maya-soft);
-         color: var(--maya-deep);
+         background: var(--odd-soft);
+         color: var(--odd-deep);
          font-weight: 600;
          transform: translateX(2px);
       }
@@ -205,34 +215,159 @@
          min-width: 0
       }
 
-      .intro,
-      .section {
-         background: var(--panel);
-         border: 1px solid var(--maya-border);
+      /* Estilo Base de Tarjeta de Sección + Alternancia Par / Impar */
+      .sec-card {
          border-radius: 16px;
-         padding: 24px 26px;
-         margin-bottom: 22px;
+         padding: 0 24px 22px;
+         margin-bottom: 24px;
          box-shadow: var(--shadow);
-         border-top: 4px solid var(--maya-primary);
+         position: relative;
       }
 
-      h2 {
-         font-size: clamp(1.32rem, 3vw, 1.62rem);
-         line-height: 1.24;
-         margin: 0 0 14px;
-         padding-bottom: 10px;
-         border-bottom: 2px solid var(--maya-soft);
-         color: var(--maya-deep);
+      .sec-odd {
+         background: var(--odd-bg);
+         border: 1px solid var(--odd-border);
+         border-top: 5px solid var(--odd-primary);
+      }
+
+      .sec-even {
+         background: var(--even-bg);
+         border: 1px solid var(--even-border);
+         border-top: 5px solid var(--even-primary);
+      }
+
+      /* Encabezado STICKY que se queda fijo mientras lees los sub-puntos X.1, X.2, X.3... */
+      .sec-header {
+         position: sticky;
+         top: 0;
+         z-index: 80;
+         margin: 0 -24px 16px;
+         padding: 14px 24px 12px;
+         border-radius: 11px 11px 0 0;
          display: flex;
          flex-wrap: wrap;
          align-items: center;
+         justify-content: space-between;
          gap: 8px;
+         box-shadow: 0 3px 10px rgba(16, 42, 64, 0.07);
       }
 
-      h3 {
-         font-size: 1.15rem;
-         margin: 22px 0 10px;
-         color: var(--maya-primary);
+      .sec-odd .sec-header {
+         background: linear-gradient(90deg, #e4f2fc 0%, #f3f9fe 100%);
+         border-bottom: 2px solid var(--odd-primary);
+         color: var(--odd-deep);
+      }
+
+      .sec-even .sec-header {
+         background: linear-gradient(90deg, #164e68 0%, #216b8c 100%);
+         border-bottom: 2px solid #0e3547;
+         color: #ffffff;
+      }
+
+      .sec-header h2 {
+         font-size: clamp(1.22rem, 2.8vw, 1.54rem);
+         line-height: 1.22;
+         margin: 0;
+         display: flex;
+         align-items: center;
+         gap: 10px;
+      }
+
+      .num-pill {
+         display: inline-flex;
+         align-items: center;
+         justify-content: center;
+         min-width: 32px;
+         height: 32px;
+         padding: 0 9px;
+         border-radius: 8px;
+         font-weight: 800;
+         font-size: .95rem;
+      }
+
+      .sec-odd .num-pill {
+         background: var(--odd-primary);
+         color: #fff;
+      }
+
+      .sec-even .num-pill {
+         background: #88d4ec;
+         color: #0c2e3d;
+      }
+
+      .badge-maya {
+         display: inline-block;
+         border-radius: 6px;
+         padding: 3px 9px;
+         font-size: .73rem;
+         font-weight: 700;
+         text-transform: uppercase;
+         letter-spacing: .04em;
+      }
+
+      .sec-odd .badge-maya {
+         background: #fff;
+         color: var(--odd-deep);
+         border: 1px solid var(--odd-border);
+      }
+
+      .sec-even .badge-maya {
+         background: rgba(255, 255, 255, 0.16);
+         color: #e4f7fc;
+         border: 1px solid rgba(255, 255, 255, 0.32);
+      }
+
+      .code-num {
+         display: inline-block;
+         padding: 2px 7px;
+         border-radius: 6px;
+         font-weight: 800;
+         font-size: .86rem;
+         margin-right: 6px;
+         font-variant-numeric: tabular-nums;
+      }
+
+      .sec-odd .code-num {
+         background: var(--odd-primary);
+         color: #fff;
+      }
+
+      .sec-even .code-num {
+         background: var(--even-primary);
+         color: #fff;
+      }
+
+      .mine {
+         display: inline-block;
+         margin-top: 6px;
+         padding: 2px 8px;
+         border-radius: 6px;
+         background: #fff4e0;
+         border: 1px solid #f1c27d;
+         color: #6b3f00;
+         font-size: .82rem;
+         font-weight: 700;
+      }
+
+      .val-chip {
+         display: inline-block;
+         border-radius: 6px;
+         padding: 2px 8px;
+         font-weight: 700;
+         font-size: .85rem;
+         margin: 2px 4px 4px 0;
+      }
+
+      .sec-odd .val-chip {
+         background: #e1f0fc;
+         color: #113959;
+         border: 1px solid #b4d6f2;
+      }
+
+      .sec-even .val-chip {
+         background: #d8eef4;
+         color: #0f3c4f;
+         border: 1px solid #9ccad8;
       }
 
       p {
@@ -247,22 +382,9 @@
          font-size: .88rem
       }
 
-      .badge-maya {
-         display: inline-block;
-         background: var(--maya-soft);
-         color: var(--maya-deep);
-         border: 1px solid var(--maya-border);
-         border-radius: 6px;
-         padding: 2px 8px;
-         font-size: .74rem;
-         font-weight: 700;
-         text-transform: uppercase;
-         letter-spacing: .04em;
-      }
-
       .note {
-         border-left: 4px solid var(--maya-primary);
-         background: var(--maya-soft);
+         border-left: 4px solid var(--odd-primary);
+         background: var(--odd-soft);
          padding: 13px 15px;
          margin: 14px 0;
          border-radius: 0 10px 10px 0;
@@ -285,15 +407,10 @@
       }
 
       /* Tablas responsivas */
-      .table-wrap {
-         width: 100%;
-         overflow-x: auto
-      }
-
       table {
          width: 100%;
          border-collapse: collapse;
-         margin: 14px 0 18px;
+         margin: 12px 0 16px;
          font-size: .93rem;
          border-radius: 10px;
          overflow: hidden;
@@ -303,24 +420,49 @@
       td {
          text-align: left;
          vertical-align: top;
-         border: 1px solid var(--maya-border);
          padding: 11px 12px;
       }
 
-      th {
-         background: linear-gradient(180deg, var(--maya-deep) 0%, #275d8a 100%);
-         color: #fff;
-         font-weight: 700;
+      .sec-odd th,
+      .sec-odd td {
+         border: 1px solid var(--odd-border)
       }
 
-      tr:nth-child(even) td {
-         background: #f9fcff
+      .sec-even th,
+      .sec-even td {
+         border: 1px solid var(--even-border)
+      }
+
+      .sec-odd th {
+         background: linear-gradient(180deg, var(--odd-deep) 0%, #275d8a 100%);
+         color: #fff;
+      }
+
+      .sec-even th {
+         background: linear-gradient(180deg, var(--even-deep) 0%, var(--even-primary) 100%);
+         color: #fff;
+      }
+
+      .sec-odd tr:nth-child(even) td {
+         background: #f8fbff
+      }
+
+      .sec-even tr:nth-child(even) td {
+         background: #eef7fa
       }
 
       td:first-child {
          font-weight: 700;
-         width: 27%;
+         width: 26%;
          color: var(--maya-dark);
+      }
+
+      td:nth-child(2) {
+         width: 37%
+      }
+
+      td:nth-child(3) {
+         width: 37%
       }
 
       .cards {
@@ -331,34 +473,36 @@
       }
 
       .card {
-         border: 1px solid var(--maya-border);
+         border: 1px solid var(--even-border);
          border-radius: 12px;
          padding: 15px 16px;
-         background: linear-gradient(180deg, #ffffff 0%, var(--maya-tint) 100%);
-         box-shadow: 0 2px 8px rgba(59, 130, 182, 0.06);
+         background: #ffffff;
+         box-shadow: 0 2px 8px rgba(28, 107, 140, 0.07);
       }
 
       .card b {
          display: block;
-         margin-bottom: 5px;
-         color: var(--maya-deep);
+         margin-bottom: 6px;
+         color: var(--even-deep);
          font-size: 1.02rem;
       }
 
       .ficha-box {
-         background: linear-gradient(135deg, var(--maya-dark) 0%, var(--maya-deep) 100%);
+         background: linear-gradient(135deg, var(--maya-dark) 0%, #1c4e75 100%);
          color: #fff;
          border-radius: 16px;
-         padding: 22px 24px;
+         padding: 20px 24px;
          margin-bottom: 22px;
          box-shadow: var(--shadow);
-         border: 1px solid var(--maya-primary);
+         border: 1px solid #3b82b6;
       }
 
       .ficha-box h2 {
          color: #fff;
-         border-bottom-color: rgba(168, 216, 248, 0.3);
-         margin-top: 0;
+         border-bottom: 1px solid rgba(168, 216, 248, 0.3);
+         padding-bottom: 10px;
+         margin: 0 0 14px;
+         font-size: 1.38rem;
       }
 
       .ficha-grid {
@@ -378,30 +522,29 @@
          display: block;
          color: #9ad2f7;
          margin-bottom: 6px;
-         font-size: .98rem;
+         font-size: .96rem;
       }
 
       .ficha-item p {
          margin: 0;
-         font-size: .91rem;
+         font-size: .9rem;
          color: #eef7fd;
       }
 
-      /* Botón flotante volver arriba para pantallas móviles */
       .back-top {
          position: fixed;
          right: calc(16px + var(--safe-right));
          bottom: calc(18px + var(--safe-bottom));
-         z-index: 95;
-         background: var(--maya-deep);
+         z-index: 110;
+         background: var(--maya-dark);
          color: #fff !important;
          border: 1px solid #88c6f0;
          border-radius: 99px;
          padding: 10px 15px;
-         font-size: .85rem;
+         font-size: .84rem;
          font-weight: 700;
          text-decoration: none;
-         box-shadow: 0 6px 18px rgba(16, 42, 64, 0.28);
+         box-shadow: 0 6px 18px rgba(16, 42, 64, 0.3);
          display: none;
       }
 
@@ -422,7 +565,7 @@
       }
 
       a {
-         color: var(--maya-primary);
+         color: var(--odd-primary);
          font-weight: 600
       }
 
@@ -432,9 +575,13 @@
 
       /* TABLETS (iPad / Android Tablets: <= 1024px) */
       @media(max-width:1024px) {
+         html {
+            scroll-padding-top: 116px
+         }
+
          main {
             grid-template-columns: 1fr;
-            padding-top: 18px;
+            padding-top: 16px;
          }
 
          nav {
@@ -443,6 +590,10 @@
 
          .mobile-bar {
             display: block
+         }
+
+         .sec-header {
+            top: var(--mobile-bar-h)
          }
 
          .back-top {
@@ -459,11 +610,11 @@
       /* CELULARES (iPhone 17 / iPhone 17 Pro / Pro Max y smartphones: <= 640px) */
       @media(max-width:640px) {
          html {
-            scroll-padding-top: 68px
+            scroll-padding-top: 112px
          }
 
          header {
-            padding: calc(24px + var(--safe-top)) calc(16px + var(--safe-right)) 24px calc(16px + var(--safe-left));
+            padding: calc(22px + var(--safe-top)) calc(16px + var(--safe-right)) 22px calc(16px + var(--safe-left));
             border-bottom-width: 4px;
          }
 
@@ -472,12 +623,34 @@
             gap: 16px;
          }
 
-         .intro,
-         .section,
-         .ficha-box {
-            padding: 18px 16px;
+         .sec-card {
+            padding: 0 15px 18px;
             border-radius: 14px;
-            margin-bottom: 16px;
+            margin-bottom: 18px;
+         }
+
+         .sec-header {
+            top: var(--mobile-bar-h);
+            margin: 0 -15px 14px;
+            padding: 11px 15px 10px;
+            border-radius: 9px 9px 0 0;
+         }
+
+         .sec-header h2 {
+            font-size: 1.12rem;
+            gap: 8px
+         }
+
+         .num-pill {
+            min-width: 28px;
+            height: 28px;
+            font-size: .88rem
+         }
+
+         .ficha-box {
+            padding: 18px 15px;
+            border-radius: 14px;
+            margin-bottom: 18px
          }
 
          .cards,
@@ -486,7 +659,7 @@
             gap: 11px
          }
 
-         /* Transforma tablas en tarjetas apiladas súper legibles en iPhone 17 sin scroll horizontal */
+         /* Tablas convertidas a tarjetas apiladas en iPhone 17 */
          table,
          thead,
          tbody,
@@ -502,49 +675,86 @@
          }
 
          table {
-            margin: 10px 0 6px
+            margin: 8px 0 4px
          }
 
          tr {
-            border: 1px solid var(--maya-border);
             border-radius: 12px;
             margin-bottom: 12px;
             background: #fff !important;
-            box-shadow: 0 2px 8px rgba(59, 130, 182, 0.06);
+            box-shadow: 0 2px 8px rgba(16, 42, 64, 0.06);
             overflow: hidden;
          }
 
+         .sec-odd tr {
+            border: 1px solid var(--odd-border)
+         }
+
+         .sec-even tr {
+            border: 1px solid var(--even-border)
+         }
+
          td {
-            border: none;
-            border-bottom: 1px solid var(--maya-soft);
+            border: none !important;
             padding: 10px 13px;
             font-size: .94rem;
             width: 100% !important;
          }
 
+         .sec-odd td {
+            border-bottom: 1px solid var(--odd-soft) !important
+         }
+
+         .sec-even td {
+            border-bottom: 1px solid var(--even-soft) !important
+         }
+
          td:last-child {
-            border-bottom: none;
-            background: var(--maya-tint);
+            border-bottom: none !important;
             font-size: .91rem;
          }
 
+         .sec-odd td:last-child {
+            background: var(--odd-tint)
+         }
+
+         .sec-even td:last-child {
+            background: var(--even-tint)
+         }
+
          td:first-child {
-            background: linear-gradient(90deg, var(--maya-soft) 0%, #f5fafe 100%);
-            color: var(--maya-deep);
             font-size: 1rem;
-            border-bottom: 1px solid var(--maya-border);
             padding: 10px 13px;
+         }
+
+         .sec-odd td:first-child {
+            background: linear-gradient(90deg, var(--odd-soft) 0%, #f5fafe 100%);
+            color: var(--odd-deep);
+            border-bottom: 1px solid var(--odd-border) !important;
+         }
+
+         .sec-even td:first-child {
+            background: linear-gradient(90deg, var(--even-soft) 0%, #eef7fa 100%);
+            color: var(--even-deep);
+            border-bottom: 1px solid var(--even-border) !important;
          }
 
          td[data-label]::before {
             content: attr(data-label) ": ";
             font-weight: 700;
-            color: var(--maya-primary);
             display: block;
-            font-size: .76rem;
+            font-size: .75rem;
             text-transform: uppercase;
             letter-spacing: .04em;
-            margin-bottom: 2px;
+            margin-bottom: 3px;
+         }
+
+         .sec-odd td[data-label]::before {
+            color: var(--odd-primary)
+         }
+
+         .sec-even td[data-label]::before {
+            color: var(--even-primary)
          }
 
          td:first-child::before {
@@ -552,7 +762,10 @@
          }
       }
 
-      @media print {
+      .mine{display:block;margin-top:5px}
+@media (min-width:641px) and (min-height:600px),(pointer:fine) and (min-width:500px){.mobile-bar{height:auto}.mobile-scroll{flex-wrap:wrap;justify-content:center;overflow:visible;padding-top:6px;padding-bottom:6px}}
+@media(min-width:1025px){nav{padding:12px}nav a{padding:3px 8px;font-size:.82rem;line-height:1.3}}
+@media print {
          body {
             background: #fff;
             font-size: 11pt;
@@ -571,16 +784,14 @@
             display: none !important
          }
 
+         .sec-header {
+            position: static !important;
+            box-shadow: none
+         }
+
          main {
             display: block;
             padding: 10px 0
-         }
-
-         .section,
-         .intro,
-         .ficha-box {
-            box-shadow: none;
-            break-inside: avoid
          }
       }
    </style>
@@ -589,15 +800,15 @@
 <body id="top">
    <header>
       <div class="wrap">
-         <div class="eyebrow">Manual Práctico & Fichas Visuales · Impresión 3D FDM</div>
+         <div class="eyebrow">Hoja de Calibración & Manual Práctico · v5 (Enfoque PLA)</div>
          <h1>Anycubic Slicer Next</h1>
-         <p>Guía unificada en español para <b>Anycubic Kobra X + ACE 2 Pro</b>: qué significa cada parámetro exacto de
-            tu laminador, qué problema resuelve en la pieza y qué revisar antes de imprimir.</p>
+         <p>Guía de referencia numerada (<b>X.Y</b>) con encabezados fijos al desplazarte y alternancia de tonos <b>Azul
+               Maya</b> para tu <b>Anycubic Kobra X + ACE 2 Pro</b> (boquilla 0,4 mm · PLA).</p>
          <div class="meta">
-            <span class="pill">Paleta Azul Maya</span>
-            <span class="pill">Kobra X · ACE 2 Pro</span>
-            <span class="pill">Adaptado PC · Tablet · iPhone</span>
-            <span class="pill">Referencia: v2.0.0.7</span>
+            <span class="pill">Numeración Jerárquica X.Y</span>
+            <span class="pill">Título Fijo por Sección</span>
+            <span class="pill">Tonos Alternos Pares / Nones</span>
+            <span class="pill">iPhone 17 · Tablet · PC</span>
          </div>
       </div>
    </header>
@@ -605,41 +816,44 @@
    <!-- Barra táctil superior para celulares (iPhone 17) y tablets -->
    <div class="mobile-bar" aria-label="Navegación rápida móvil">
       <div class="mobile-scroll">
-         <a href="#regla-rapida">⚡ Ficha rápida</a>
-         <a href="#antes">1. Inicio</a>
-         <a href="#flujo">2. Flujo</a>
-         <a href="#calidad">3. Calidad</a>
-         <a href="#fuerza">4. Fuerza</a>
-         <a href="#velocidad">5. Velocidad</a>
-         <a href="#soportes">6. Soportes</a>
-         <a href="#multimaterial">7. Multimaterial</a>
-         <a href="#otros">8. Otros</a>
-         <a href="#filamento">9. Filamento</a>
-         <a href="#secuencial">10. Secuencial</a>
-         <a href="#figuras">11. Perfiles</a>
-         <a href="#fallos">12. Fallos</a>
-         <a href="#glosario">13. Glosario</a>
+         <a href="#regla-rapida">⚡ Rápida</a>
+         <a href="#sec-0">0. Base PLA</a>
+         <a href="#sec-1">1. Inicio</a>
+         <a href="#sec-2">2. Flujo</a>
+         <a href="#sec-3">3. Calidad</a>
+         <a href="#sec-4">4. Fuerza</a>
+         <a href="#sec-5">5. Velocidad</a>
+         <a href="#sec-6">6. Soportes</a>
+         <a href="#sec-7">7. Multimaterial</a>
+         <a href="#sec-8">8. Otros</a>
+         <a href="#sec-9">9. Secuencial</a>
+         <a href="#sec-10">10. Recetas</a>
+         <a href="#sec-11">11. Fallos</a>
+         <a href="#sec-12">12. Glosario</a>
+         <a href="#sec-13">13. Calibración</a>
+         <a href="#sec-14">14. Fuentes</a>
       </div>
    </div>
 
    <main>
       <nav aria-label="Índice de escritorio">
-         <strong>Índice de la guía</strong>
+         <strong>Índice numerado v5</strong>
          <a href="#regla-rapida">⚡ Ficha rápida pre-impresión</a>
-         <a href="#antes">1. Antes de tocar ajustes</a>
-         <a href="#flujo">2. Flujo de trabajo</a>
-         <a href="#calidad">3. Calidad (Tus parámetros)</a>
-         <a href="#fuerza">4. Fuerza / Resistencia</a>
-         <a href="#velocidad">5. Velocidad</a>
-         <a href="#soportes">6. Soportes (Tus parámetros)</a>
-         <a href="#multimaterial">7. Multimaterial + ACE 2 Pro</a>
-         <a href="#otros">8. Otros (Adherencia y Piel rugosa)</a>
-         <a href="#filamento">9. Filamento y temperatura</a>
-         <a href="#secuencial">10. Imprimir por objeto / secuencial</a>
-         <a href="#figuras">11. Recomendaciones por proyecto</a>
-         <a href="#fallos">12. Diagnóstico de problemas</a>
-         <a href="#glosario">13. Glosario rápido</a>
-         <a href="#fuentes">14. Fuentes oficiales</a>
+         <a href="#sec-0">0. Valores base PLA (Kobra X)</a>
+         <a href="#sec-1">1. Antes de tocar ajustes</a>
+         <a href="#sec-2">2. Flujo de trabajo</a>
+         <a href="#sec-3">3. Calidad (3.1 – 3.6)</a>
+         <a href="#sec-4">4. Fuerza / Resistencia (4.1 – 4.13)</a>
+         <a href="#sec-5">5. Velocidad en PLA (5.1 – 5.8)</a>
+         <a href="#sec-6">6. Soportes (6.1 – 6.7)</a>
+         <a href="#sec-7">7. Multimaterial ACE 2 Pro (7.1 – 7.3)</a>
+         <a href="#sec-8">8. Otros y Piel rugosa (8.1 – 8.13)</a>
+         <a href="#sec-9">9. Imprimir por objeto / secuencial</a>
+         <a href="#sec-10">10. Recetas listas PLA (10.1 – 10.4)</a>
+         <a href="#sec-11">11. Diagnóstico de problemas (11.1 – 11.5)</a>
+         <a href="#sec-12">12. Glosario rápido (12.1 – 12.8)</a>
+         <a href="#sec-13">13. Calibración del filamento (13.1 – 13.5)</a>
+         <a href="#sec-14">14. Fuentes oficiales</a>
       </nav>
 
       <article>
@@ -648,627 +862,1100 @@
             <div class="ficha-grid">
                <div class="ficha-item">
                   <strong>1. ¿Se despega o levanta esquinas?</strong>
-                  <p>Revisa <b>Altura de la primera capa</b>, limpieza de placa y sube el <b>Ancho del borde de
-                        adherencia (Brim)</b>.</p>
+                  <p>Revisa <b>0.2 Cama (60 °C)</b>, <b>3.2 Altura 1ª capa (0,24 mm)</b> y sube <b>8.4 Ancho de borde
+                        (5–8 mm)</b>.</p>
                </div>
                <div class="ficha-item">
                   <strong>2. ¿Se siente frágil o se hunde la tapa?</strong>
-                  <p>Sube <b>Bucles de perímetro</b> (da más fuerza real que el relleno) y <b>Capas de la cubierta
-                        superior</b>.</p>
+                  <p>Sube <b>4.1 Bucles de perímetro (3–4)</b> y <b>4.2 Capas cubierta superior (5–6)</b>.</p>
                </div>
                <div class="ficha-item">
                   <strong>3. ¿Queda feo en voladizos o curvas?</strong>
-                  <p>Reduce <b>Altura de la capa</b> y ajusta <b>Tipo de soporte</b>, <b>Pendiente máxima</b> e
-                     <b>Interfaz de soporte</b>.
+                  <p>Baja <b>3.1 Altura de capa (0,12–0,16 mm)</b>, confirma ventilación al 100 % (<b>0.3</b>) y usa
+                     <b>6.2 Soporte Árbol</b>. Ojo con <b>6.3</b>: subir el ángulo pone soporte en más voladizos.
                   </p>
                </div>
             </div>
          </section>
 
-         <section class="intro" id="antes">
-            <h2>1. Antes de tocar ajustes</h2>
-            <p><b>Anycubic Slicer Next</b> es el laminador oficial de Anycubic basado en OrcaSlicer. Convierte el modelo
-               3D en capas y trayectorias que la impresora puede ejecutar. La versión global se selecciona en el
-               asistente inicial como <b>Global</b>, no China/Domestic.</p>
-            <div class="note"><b>Versión de referencia:</b> El registro oficial consultado muestra Anycubic Slicer Next
-               <b>2.0.0.7</b> como versión Windows más reciente listada: incluye perfiles de PLA/PETG para Kobra X y
-               optimiza los volúmenes de purga de Kobra X.
+         <!-- SECCIÓN 0 (PAR) -->
+         <section class="sec-card sec-even" id="sec-0">
+            <div class="sec-header">
+               <h2><span class="num-pill">0</span> Valores Base para PLA en Kobra X</h2>
+               <span class="badge-maya">Filamento · Boquilla 0,4 mm</span>
             </div>
-            <div class="warn"><b>Regla principal:</b> comienza con el perfil oficial de Kobra X, boquilla instalada
-               (normalmente 0,4 mm), material correcto y perfil de proceso recomendado. Cambia una familia de ajustes a
-               la vez y guarda un perfil propio.</div>
+            <div class="note"><b>Ruta:</b> panel <b>Filamento</b> (ajustes del filamento seleccionado).</div>
+            <p>Rangos seguros de partida para ubicar y calibrar tu <b>Anycubic Kobra X + ACE 2 Pro</b> usando
+               principalmente <b>PLA</b>:</p>
+            <table>
+               <thead>
+                  <tr>
+                     <th>Parámetro de Filamento</th>
+                     <th>Valor Estándar (PLA Normal)</th>
+                     <th>Ejemplos según tipo de PLA</th>
+                  </tr>
+               </thead>
+               <tbody>
+                  <tr>
+                     <td><span class="code-num">0.1</span>Temperatura de boquilla</td>
+                     <td data-label="Estándar"><span class="val-chip">205 °C – 215 °C</span> Rango de arranque para
+                        velocidades moderadas. A más caudal (más velocidad) el PLA suele pedir más temperatura; el valor
+                        exacto sale de la calibración <b>13.1</b>.</td>
+                     <td data-label="Variantes PLA"><span class="val-chip">Para empezar: 210 °C</span><br><b>PLA+ / High Speed:</b> 215–225 °C<br><b>PLA Silk (Seda):</b>
+                        215–220 °C (máximo brillo)<br><b>PLA Mate:</b> 200–210 °C<span class="mine"><b>▲ Si subes:</b> mejor unión entre capas y más caudal; demasiado: hilos y goteo.</span><span class="mine"><b>▼ Si bajas:</b> menos hilos; demasiado: capas débiles y atascos.</span></td>
+                  </tr>
+                  <tr>
+                     <td><span class="code-num">0.2</span>Temperatura de cama (PEI)</td>
+                     <td data-label="Estándar"><span class="val-chip">60 °C</span> Adhesión firme sin deformar la base.
+                     </td>
+                     <td data-label="Variantes PLA"><span class="val-chip">Para empezar: 60 °C</span><br><b>Piezas pequeñas / esquinas:</b> 60–65 °C<br><b>Piezas grandes
+                           planas:</b> 55–60 °C (evita pie de elefante)<span class="mine"><b>▲ Si subes:</b> pega mejor; demasiado: base ensanchada (pie de elefante).</span><span class="mine"><b>▼ Si bajas:</b> la base se deforma menos, pero puede despegarse.</span></td>
+                  </tr>
+                  <tr>
+                     <td><span class="code-num">0.3</span>Ventilador de capa (Cooling)</td>
+                     <td data-label="Estándar"><span class="val-chip">100 %</span> desde la capa 2 o 3 (0 % en la 1ª
+                        capa).</td>
+                     <td data-label="Variantes PLA">El PLA requiere ventilación máxima para puentes limpios y voladizos
+                        sin caída.<span class="mine"><b>▲ Si subes:</b> voladizos y puentes más limpios.</span><span class="mine"><b>▼ Si bajas:</b> capas algo más unidas, pero voladizos caídos.</span></td>
+                  </tr>
+                  <tr>
+                     <td><span class="code-num">0.4</span>Retracción (Extrusor directo)</td>
+                     <td data-label="Estándar"><span class="val-chip">0,6 – 1,0 mm</span> a 35–45 mm/s.</td>
+                     <td data-label="Variantes PLA">En extrusor directo rara vez hacen falta valores altos y pueden
+                        causar atascos o molido de filamento. El cambio de color del ACE 2 Pro tiene sus propios ajustes
+                        de carga y descarga (Filamento › Multimaterial).<span class="mine"><b>▲ Si subes:</b> menos hilos; demasiado: atascos o huecos.</span><span class="mine"><b>▼ Si bajas:</b> más hilos y goteo.</span></td>
+                  </tr>
+                  <tr>
+                     <td><span class="code-num">0.5</span>Flujo (Flow Ratio)</td>
+                     <td data-label="Estándar"><span class="val-chip">0,98 – 1,00</span> (98 % – 100 %).</td>
+                     <td data-label="Variantes PLA"><span class="val-chip">Para empezar: 0,98 (High Speed: 0,96)</span><br> Calibra cada carrete: el valor cambia según marca, tipo y color, también en Silk.<span class="mine"><b>▲ Si subes:</b> más material: cierra huecos; demasiado: bultos y medidas grandes.</span><span class="mine"><b>▼ Si bajas:</b> menos material; demasiado: huecos y pieza frágil.</span></td>
+                  </tr>
+                  <tr>
+                     <td><span class="code-num">0.6</span>Velocidad volumétrica máxima</td>
+                     <td data-label="Estándar"><span class="val-chip">Valor del perfil · se mide en 13.2</span> Límite
+                        de caudal (mm³/s) que el hotend puede fundir con ese filamento.</td>
+                     <td data-label="Variantes PLA"><span class="val-chip">Para empezar: 12 mm³/s PLA normal · 18 High Speed</span><br><b>Cálculo:</b> caudal = ancho de línea × altura de capa × velocidad
+                        (0,42 × 0,20 × 200 mm/s ≈ 17 mm³/s).<br><b>Límite demasiado alto</b> para el filamento y la
+                        temperatura: subextrusión, capas débiles, ruido de clic.<br><b>Límite demasiado bajo:</b> la
+                        impresión va más lenta de lo que el hotend permitiría.<span class="mine"><b>▲ Si subes:</b> imprime más rápido; si el hotend no alcanza: huecos y clics.</span><span class="mine"><b>▼ Si bajas:</b> más lento, pero extrusión más segura.</span> Usa 10–20 % menos que el máximo estable. Donde la pared deja de verse brillante está el límite para paredes externas.</td>
+                  </tr>
+               </tbody>
+            </table>
+            <div class="note"><b>Secado del PLA:</b> Anycubic indica 45–50 °C durante 6–8 horas (revisa la ficha de tu carrete). El ACE 2 Pro llega a 65 °C, pero es el máximo del equipo y no conviene para PLA. Solo se secan los carretes que están dentro del ACE 2 Pro.</div>
+            <div class="note"><b>Referencia rápida otros materiales:</b> <b>PETG:</b> 235–245 °C boquilla / 75–80 °C
+               cama / ventilador 30–50 %. <b>TPU:</b> 220–230 °C boquilla / 45–50 °C cama / 25–40 mm/s.</div>
          </section>
 
-         <section class="section" id="flujo">
-            <h2>2. Flujo de trabajo antes de imprimir</h2>
+         <!-- SECCIÓN 1 (IMPAR) -->
+         <section class="sec-card sec-odd" id="sec-1">
+            <div class="sec-header">
+               <h2><span class="num-pill">1</span> Antes de tocar ajustes</h2>
+               <span class="badge-maya">Regla base</span>
+            </div>
+            <p><b>Anycubic Slicer Next</b> es el laminador oficial basado en OrcaSlicer. Convierte el modelo 3D en capas
+               y trayectorias para tu <b>Kobra X</b>. Selecciona región <b>Global</b> al iniciar.</p>
+            <div class="warn"><b>Regla de oro al ubicar la máquina:</b> parte del perfil oficial de <b>Kobra X (0,4 mm
+                  nozzle)</b>, cambia <b>un grupo de parámetros a la vez</b> y guarda una copia con tu nombre (ej.
+               <i>"PLA Figuras Fino 0.16"</i> o <i>"PLA Piezas Fuertes"</i>).
+            </div>
+            <div class="note"><b>Cómo leer esta guía:</b> cada sección indica la pestaña y los grupos donde está el
+               parámetro (verificados con capturas de tu Anycubic Slicer Next). Cada parámetro muestra un valor para empezar y qué pasa si lo cambias; son puntos de partida, no resultados garantizados.
+               Si no ves un parámetro, cambia el modo (Simple / Avanzado / Experto). Las descripciones de comportamiento
+               vienen de la documentación de OrcaSlicer, en la que se basa Anycubic Slicer Next.</div>
+         </section>
+
+         <!-- SECCIÓN 2 (PAR) -->
+         <section class="sec-card sec-even" id="sec-2">
+            <div class="sec-header">
+               <h2><span class="num-pill">2</span> Flujo de trabajo antes de imprimir</h2>
+               <span class="badge-maya">Pasos 2.1 – 2.5</span>
+            </div>
             <ol>
-               <li><b>Selecciona impresora:</b> Kobra X y el diámetro real de la boquilla.</li>
-               <li><b>Selecciona filamento:</b> tipo exacto (PLA, PLA+, PLA Silk, PETG, etc.) y el perfil de temperatura
-                  correspondiente. Si el carrete Anycubic tiene RFID, confirma que coincide con el carrete físico.</li>
-               <li><b>Selecciona proceso:</b> empieza con el perfil estándar o de calidad que corresponda a la altura de
-                  capa deseada.</li>
-               <li><b>Importa el modelo:</b> revisa escala, orientación, piezas separadas y que el modelo esté apoyado
-                  sobre la placa.</li>
-               <li><b>Configura soportes, adhesión y colores:</b> solo cuando el modelo lo necesite.</li>
-               <li>Pulsa <b>Slice plate / Laminar placa</b> y revisa la vista previa por capas.</li>
-               <li>Comprueba tiempo, consumo, cambios de color, purga, soportes, primera capa y posibles colisiones.
-               </li>
+               <li><b><span class="code-num">2.1</span>Impresora:</b> Kobra X con boquilla 0,4 mm.</li>
+               <li><b><span class="code-num">2.2</span>Filamento:</b> perfil PLA (confirma ranura y color en el <b>ACE 2
+                     Pro</b>).</li>
+               <li><b><span class="code-num">2.3</span>Proceso:</b> elige la altura de capa base (0,20 mm estándar o
+                  0,16 mm detalle).</li>
+               <li><b><span class="code-num">2.4</span>Orientación:</b> apoya la cara más plana en la cama y gira las
+                  zonas con detalle hacia el frente.</li>
+               <li><b><span class="code-num">2.5</span>Laminar y revisar vista previa:</b> verifica primera capa,
+                  soportes, costura y cambios de color antes de enviar.</li>
             </ol>
-            <div class="good"><b>La vista previa es obligatoria:</b> permite detectar paredes ausentes, soportes
-               innecesarios, piezas flotantes, purgas excesivas y orden de impresión incorrecto antes de gastar
-               filamento.</div>
          </section>
 
-         <section class="section" id="calidad">
-            <h2>3. Calidad <span class="badge-maya">Acabado y detalle</span></h2>
-            <p>Controla el acabado superficial, la definición de curvas y la precisión de los contornos exteriores.</p>
+         <!-- SECCIÓN 3 (IMPAR) -->
+         <section class="sec-card sec-odd" id="sec-3">
+            <div class="sec-header">
+               <h2><span class="num-pill">3</span> Calidad</h2>
+               <span class="badge-maya">Acabado y detalle · 3.1 – 3.6</span>
+            </div>
+            <div class="note"><b>Ruta:</b> pestaña <b>Calidad</b> › grupos <i>Altura de la capa</i>, <i>Costura</i>,
+               <i>Precisión</i> y <i>Perímetros y superficies</i>.
+            </div>
+            <p>Controla qué tan finas se ven las capas, dónde queda la costura y qué tan exactas son las medidas
+               exteriores (boquilla <b>0,4 mm</b>).</p>
             <table>
                <thead>
                   <tr>
                      <th>Parámetro en tu Slicer</th>
                      <th>Qué significa y qué cambia</th>
-                     <th>Consejo práctico</th>
+                     <th>Valores sugeridos según acabado</th>
                   </tr>
                </thead>
                <tbody>
                   <tr>
-                     <td>Altura de la capa</td>
-                     <td data-label="Qué significa">Grosor vertical de cada "rebanada". Menor altura = más detalle y
-                        curvas suaves, pero tarda más. Mayor altura = imprime rápido y más resistente, con capas más
-                        visibles.</td>
-                     <td data-label="Consejo práctico"><b>0,20 mm</b> es el estándar equilibrado con boquilla 0,4 mm;
-                        usa <b>0,12–0,16 mm</b> para figuras detalladas.</td>
+                     <td><span class="code-num">3.1</span>Altura de la capa</td>
+                     <td data-label="Qué significa">Grosor vertical de cada "rebanada". Menor altura = curvas suaves y
+                        menos escalones, pero más tiempo.</td>
+                     <td data-label="Valores sugeridos">
+                        <span class="val-chip">Para empezar: 0,20 mm</span><br>
+                        • <b>Máximo detalle / figuras:</b> 0,12 – 0,16 mm<br>
+                        • <b>Prototipos rápidos / cajas:</b> 0,24 – 0,28 mm<br>
+                     <span class="mine"><b>▲ Si subes:</b> más rápido, se notan más las capas.</span><span class="mine"><b>▼ Si bajas:</b> más detalle, tarda más.</span></td>
                   </tr>
                   <tr>
-                     <td>Altura de la primera capa</td>
-                     <td data-label="Qué significa">Grosor de la capa inicial en contacto con la cama. Suele ser
-                        ligeramente mayor para perdonar pequeñas irregularidades y lograr buen agarre.</td>
-                     <td data-label="Consejo práctico">Conserva el valor del perfil oficial; no la uses para compensar
-                        una cama desnivelada.</td>
+                     <td><span class="code-num">3.2</span>Altura de la primera capa</td>
+                     <td data-label="Qué significa">Grosor de la capa inicial sobre la cama. Un poco más gruesa perdona
+                        micro-irregularidades y mejora el agarre.</td>
+                     <td data-label="Valores sugeridos">
+                        <span class="val-chip">Para empezar: 0,20 mm</span><br>
+                        • <b>Mayor agarre / cama texturizada:</b> 0,24 mm<br>
+                        • <b>Piezas muy pequeñas con detalle abajo:</b> 0,16 – 0,20 mm<br>
+                     <span class="mine"><b>▲ Si subes:</b> agarra mejor y perdona desniveles, menos detalle abajo.</span><span class="mine"><b>▼ Si bajas:</b> más detalle, pero exige una cama bien nivelada.</span></td>
                   </tr>
                   <tr>
-                     <td>Posición de la costura</td>
-                     <td data-label="Qué significa">Punto donde empieza y termina cada capa en el exterior. Puede verse
-                        como una línea o pequeños puntos.</td>
-                     <td data-label="Consejo práctico">Usa <b>Alineada</b> o <b>Trasera</b> para esconderla en una
-                        esquina o espalda; evita <i>Aleatoria</i> en paredes lisas.</td>
+                     <td><span class="code-num">3.3</span>Posición de la costura</td>
+                     <td data-label="Qué significa">Punto donde empieza y termina el contorno exterior de cada capa
+                        (deja una pequeña cicatriz vertical).</td>
+                     <td data-label="Valores sugeridos"><span class="val-chip">Para empezar: Alineado</span><br>
+                        
+                        • <b>Figuras / bustos:</b> <i>Trasera</i> (la esconde atrás)<br>
+                        • <b>Cajas con esquinas:</b> <i>Alineado</i> (la mete en una esquina)<br>
+                        • <b>Piezas con piel rugosa (8.8):</b> <i>Aleatoria</i> (se camufla sola)<br>
+                     <span class="mine"><b>⇄ Si lo cambias:</b> Trasera esconde la costura atrás; Alineado deja una línea recta; Aleatoria la reparte como puntitos.</span></td>
                   </tr>
                   <tr>
-                     <td>Perímetro preciso</td>
-                     <td data-label="Qué significa">Ajusta las trayectorias exteriores para que las paredes mantengan
-                        medidas más fieles y un acabado más uniforme.</td>
-                     <td data-label="Consejo práctico">Muy recomendable en piezas técnicas, encajes o modelos donde
-                        importa la exactitud dimensional.</td>
+                     <td><span class="code-num">3.4</span>Perímetro preciso</td>
+                     <td data-label="Qué significa">Ajusta el cálculo de paredes exteriores para respetar medidas
+                        exactas y mejorar la uniformidad visual.</td>
+                     <td data-label="Valores sugeridos">
+                        <span class="val-chip">Para empezar: Activado (Sí)</span><br>
+                        • <b>Engranajes, tapas, encajes y figuras:</b> Activado<br>
+                        • <b>Borradores muy rápidos:</b> Opcional (Desactivado)<br>
+                     <span class="mine"><b>✔ Si lo activas:</b> medidas exteriores más exactas (con orden de paredes interior/exterior).</span><span class="mine"><b>✘ Si lo desactivas:</b> las piezas que encajan pueden quedar apretadas.</span></td>
                   </tr>
                   <tr>
-                     <td>Sólo un perímetro en las capas superiores</td>
-                     <td data-label="Qué significa">Deja únicamente un borde exterior en la tapa superior para que el
-                        relleno superior tenga más espacio y se vea más limpio y continuo.</td>
-                     <td data-label="Consejo práctico">Útil en piezas con letras, logotipos o tapas planas donde varios
-                        bordes internos marcarían líneas extra.</td>
+                     <td><span class="code-num">3.5</span>Sólo un perímetro en las capas superiores</td>
+                     <td data-label="Qué significa">Deja un solo borde exterior en la tapa superior para que el relleno
+                        superior tenga más espacio y quede más liso.</td>
+                     <td data-label="Valores sugeridos">
+                        <span class="val-chip">Para empezar: Activado en tapas planas</span><br>
+                        • <b>Letras en relieve, logos, llaveros planos:</b> Activado (evita doble borde marcado)<br>
+                        • <b>Cúpulas curvas o figuras orgánicas:</b> Desactivado (evita huecos en pendientes suaves)<br>
+                     <span class="mine"><b>✔ Si lo activas:</b> tapa superior más lisa.</span><span class="mine"><b>✘ Si lo desactivas:</b> bordes superiores algo más firmes, tapa con más líneas.</span></td>
                   </tr>
                   <tr>
-                     <td>Solo un perímetro en la primera capa</td>
-                     <td data-label="Qué significa">Reduce el contorno base a una sola línea perimetral para evitar que
-                        se encimen líneas de más en detalles pequeños de la base.</td>
-                     <td data-label="Consejo práctico">Ayuda cuando la primera capa tiene textos finos o geometría muy
-                        estrecha pegada a la cama.</td>
-                  </tr>
-                  <tr>
-                     <td>Ancho de línea y Planchado (Ironing)</td>
-                     <td data-label="Qué significa">El ancho de línea define el grosor del trazo extruido; el planchado
-                        pasa la boquilla caliente sobre tapas planas para alisarlas.</td>
-                     <td data-label="Consejo práctico">Deja el ancho en automático y usa planchado solo en superficies
-                        horizontales planas, nunca en figuras orgánicas.</td>
+                     <td><span class="code-num">3.6</span>Solo un perímetro en la primera capa</td>
+                     <td data-label="Qué significa">Dibuja un único contorno en la capa 1 para que líneas muy juntas no
+                        se encimen ni se despeguen.</td>
+                     <td data-label="Valores sugeridos">
+                        <span class="val-chip">Para empezar: Desactivado</span><br>
+                        • <b>Textos finos o detalles minúsculos tocando la cama:</b> Activado<br>
+                        • <b>Piezas normales:</b> Desactivado (2–3 bucles dan mejor borde)<br>
+                     <span class="mine"><b>✔ Si lo activas:</b> letras finas de la base salen mejor.</span><span class="mine"><b>✘ Si lo desactivas:</b> base con borde más firme.</span></td>
                   </tr>
                </tbody>
             </table>
          </section>
 
-         <section class="section" id="fuerza">
-            <h2>4. Fuerza / Resistencia <span class="badge-maya">Solidez y tapas</span></h2>
-            <p>Determina cómo se construyen las paredes exteriores, las tapas superior/inferior y el interior de la
-               pieza.</p>
+         <!-- SECCIÓN 4 (PAR) -->
+         <section class="sec-card sec-even" id="sec-4">
+            <div class="sec-header">
+               <h2><span class="num-pill">4</span> Fuerza / Resistencia</h2>
+               <span class="badge-maya">Solidez y tapas · 4.1 – 4.13</span>
+            </div>
+            <div class="note"><b>Ruta:</b> pestaña <b>Fuerza</b> › grupos <i>Perímetros</i>, <i>Cubiertas
+                  Superiores/Inferiores</i> y <i>Relleno</i>.</div>
+            <p>Define qué tan robusta es la carcasa, cómo cierran las tapas y cuánto material lleva por dentro.</p>
             <table>
                <thead>
                   <tr>
                      <th>Parámetro en tu Slicer</th>
                      <th>Qué significa y qué cambia</th>
-                     <th>Consejo práctico</th>
+                     <th>Valores sugeridos según uso</th>
                   </tr>
                </thead>
                <tbody>
                   <tr>
-                     <td>Bucles de perímetro</td>
-                     <td data-label="Qué significa">Número de paredes exteriores que rodean la pieza. <b>Subir
-                           perímetros aporta mucha más resistencia real</b> que subir el relleno, y mejora el acabado
-                        externo.</td>
-                     <td data-label="Consejo práctico">Usa <b>2–3 bucles</b> para figuras decorativas y <b>4 o más</b>
-                        para piezas mecánicas o resistentes.</td>
+                     <td><span class="code-num">4.1</span>Bucles de perímetro</td>
+                     <td data-label="Qué significa">Número de paredes exteriores. <b>Subir perímetros da mucha más
+                           resistencia real</b> que subir relleno y mejora el acabado.</td>
+                     <td data-label="Valores sugeridos">
+                        <span class="val-chip">Para empezar: 2 – 3 bucles</span><br>
+                        • <b>Figuras decorativas:</b> 2 – 3 bucles (0,8 – 1,2 mm pared)<br>
+                        • <b>Soportes, ganchos, piezas mecánicas:</b> 4 – 5 bucles<br>
+                        • <b>Piezas de carga pesada:</b> 6 bucles<br>
+                     <span class="mine"><b>▲ Si subes:</b> mucho más resistente; más gramos y tiempo.</span><span class="mine"><b>▼ Si bajas:</b> ahorra filamento, pieza más débil.</span></td>
                   </tr>
                   <tr>
-                     <td>Capas de la cubierta superior</td>
-                     <td data-label="Qué significa">Cantidad de capas sólidas que cierran la parte de arriba. Pocas
-                        capas hacen que se transparenten huecos o se hunda la tapa sobre el relleno.</td>
-                     <td data-label="Consejo práctico">Usa al menos <b>4 a 5 capas</b> (o más si usas altura de capa
-                        fina como 0,12 mm).</td>
+                     <td><span class="code-num">4.2</span>Capas de la cubierta superior</td>
+                     <td data-label="Qué significa">Capas sólidas que cierran la parte superior. Pocas capas hacen que
+                        se hunda o marque el relleno (<i>pillowing</i>).</td>
+                     <td data-label="Valores sugeridos">
+                        <span class="val-chip">Estándar (a 0,20 mm): 4 – 5 capas</span><br>
+                        • <b>Si imprimes fino (0,12 mm):</b> 6 – 7 capas<br>
+                        • <b>PLA claro / blanco (para que no se trasluzca relleno):</b> 5 – 6 capas<br>
+                     <span class="mine"><b>▲ Si subes:</b> tapa más cerrada; más gramos.</span><span class="mine"><b>▼ Si bajas:</b> ahorra, pero la tapa puede hundirse.</span></td>
                   </tr>
                   <tr>
-                     <td>Espesor mínimo de la cubierta superior</td>
-                     <td data-label="Qué significa">Garantiza un grosor mínimo en milímetros arriba aunque cambies la
+                     <td><span class="code-num">4.3</span>Espesor mínimo de la cubierta superior</td>
+                     <td data-label="Qué significa">Grosor mínimo garantizado en milímetros arriba aunque cambies la
                         altura de capa.</td>
-                     <td data-label="Consejo práctico">Mantener entre <b>0,8 mm y 1,0 mm</b> evita tapas débiles o
-                        perforadas.</td>
+                     <td data-label="Valores sugeridos">
+                        <span class="val-chip">Para empezar: 0,8 mm</span><br>
+                        • <b>Acabado superior impecable:</b> 0,8 – 1,0 mm<br>
+                        • <b>Piezas rápidas de prueba:</b> 0,6 mm<br>
+                     <span class="mine"><b>▲ Si subes:</b> garantiza una tapa más gruesa.</span><span class="mine"><b>▼ Si bajas:</b> la tapa depende más del número de capas.</span></td>
                   </tr>
                   <tr>
-                     <td>Densidad de la superficie superior</td>
+                     <td><span class="code-num">4.4</span>Densidad de la superficie superior</td>
                      <td data-label="Qué significa">Qué tan cerrada y compacta queda la última capa visible superior.
                      </td>
-                     <td data-label="Consejo práctico">Déjala al <b>100 %</b> para un cierre limpio sin microhuecos.
-                     </td>
+                     <td data-label="Valores sugeridos">
+                        <span class="val-chip">Para empezar: 100 %</span><br>
+                        • Mantener siempre en <b>100 %</b> (si ves micro-huecos, sube flujo 0.5 +1–2 % antes que tocar
+                        esto).<br>
+                     <span class="mine"><b>▲ Si subes:</b> 100 % es el tope: superficie cerrada.</span><span class="mine"><b>▼ Si bajas:</b> quedan rendijas visibles.</span></td>
                   </tr>
                   <tr>
-                     <td>Patrón de relleno cubierta superior</td>
-                     <td data-label="Qué significa">Dibuja la textura visual de la última capa visible (monotónico,
-                        rectilíneo, concéntrico, etc.).</td>
-                     <td data-label="Consejo práctico"><b>Monotónico / Rectilíneo</b> da el acabado más uniforme;
-                        <b>Concéntrico</b> queda bien en piezas redondas.
-                     </td>
+                     <td><span class="code-num">4.5</span>Patrón de relleno cubierta superior</td>
+                     <td data-label="Qué significa">Dibujo o textura que deja la boquilla en la última capa visible
+                        arriba.</td>
+                     <td data-label="Valores sugeridos">
+                        <span class="val-chip">Para empezar: Monotónico</span><br>
+                        • <b>Superficies planas limpias y uniformes:</b> <i>Monotónico</i> o <i>Líneas
+                           monotónicas</i><br>
+                        • <b>Tapas circulares / cilindros:</b> <i>Concéntrico</i><br>
+                        • <b>Efecto decorativo geométrico:</b> <i>Curva de Hilbert</i> o <i>Octagrama</i><br>
+                     <span class="mine"><b>⇄ Si lo cambias:</b> Monotónico da acabado uniforme; Concéntrico sigue la forma; Hilbert decora, pero tarda más.</span></td>
                   </tr>
                   <tr>
-                     <td>Capas inferiores de cubierta</td>
-                     <td data-label="Qué significa">Número de capas sólidas que forman la base cerrada en contacto con
-                        la cama o soportes.</td>
-                     <td data-label="Consejo práctico"><b>3 a 4 capas</b> suelen ser suficientes para una base firme.
-                     </td>
+                     <td><span class="code-num">4.6</span>Capas inferiores de cubierta</td>
+                     <td data-label="Qué significa">Capas sólidas que cierran la base en contacto con la cama o
+                        soportes.</td>
+                     <td data-label="Valores sugeridos">
+                        <span class="val-chip">Para empezar: 3 – 4 capas</span><br>
+                        • <b>A altura 0,12 mm:</b> 5 capas<br>
+                        • <b>Piezas con soporte debajo:</b> 4 capas<br>
+                     <span class="mine"><b>▲ Si subes:</b> base más sólida; más gramos.</span><span class="mine"><b>▼ Si bajas:</b> ahorra; base más débil.</span></td>
                   </tr>
                   <tr>
-                     <td>Espesor mínimo de la cubierta inferior</td>
-                     <td data-label="Qué significa">Asegura un grosor mínimo en milímetros en la base independientemente
-                        de la altura de capa.</td>
-                     <td data-label="Consejo práctico">Alrededor de <b>0,6 mm – 0,8 mm</b> como estándar confiable.</td>
+                     <td><span class="code-num">4.7</span>Espesor mínimo de la cubierta inferior</td>
+                     <td data-label="Qué significa">Grosor mínimo en milímetros en la base sin importar la altura de
+                        capa.</td>
+                     <td data-label="Valores sugeridos">
+                        <span class="val-chip">Para empezar: 0,6 – 0,8 mm</span><br>
+                        • <b>Base robusta / piezas funcionales:</b> 0,8 mm<br>
+                     <span class="mine"><b>▲ Si subes:</b> garantiza una base más gruesa.</span><span class="mine"><b>▼ Si bajas:</b> manda el número de capas.</span></td>
                   </tr>
                   <tr>
-                     <td>Densidad de la superficie inferior</td>
-                     <td data-label="Qué significa">Nivel de cierre y compacidad de la cara inferior.</td>
-                     <td data-label="Consejo práctico">Déjala al <b>100 %</b> para máxima adherencia y acabado liso
-                        sobre la cama.</td>
+                     <td><span class="code-num">4.8</span>Densidad de la superficie inferior</td>
+                     <td data-label="Qué significa">Nivel de cierre de la capa inferior pegada a la cama.</td>
+                     <td data-label="Valores sugeridos">
+                        <span class="val-chip">Para empezar: 100 %</span><br>
+                        • Mantener en <b>100 %</b> para máxima adherencia y acabado liso.<br>
+                     <span class="mine"><b>▲ Si subes:</b> 100 % es el tope: base cerrada.</span><span class="mine"><b>▼ Si bajas:</b> base con rendijas y menos agarre.</span></td>
                   </tr>
                   <tr>
-                     <td>Patrón de relleno de cubierta inferior</td>
-                     <td data-label="Qué significa">Define el patrón de líneas de la capa inferior.</td>
-                     <td data-label="Consejo práctico">Rectilíneo o monotónico funciona bien para casi cualquier
-                        geometría.</td>
+                     <td><span class="code-num">4.9</span>Patrón de relleno de cubierta inferior</td>
+                     <td data-label="Qué significa">Patrón de trazos de la base de la pieza.</td>
+                     <td data-label="Valores sugeridos">
+                        <span class="val-chip">Para empezar: Monotónico / Rectilíneo</span><br>
+                        • <b>Piezas redondas o ruedas:</b> <i>Concéntrico</i><br>
+                     <span class="mine"><b>⇄ Si lo cambias:</b> Monotónico da base uniforme; Concéntrico queda mejor en piezas redondas.</span></td>
                   </tr>
                   <tr>
-                     <td>Densidad de relleno de baja densidad</td>
-                     <td data-label="Qué significa">Porcentaje de estructura interna principal. Más porcentaje = más
-                        peso y tiempo.</td>
-                     <td data-label="Consejo práctico"><b>10–15 %</b> basta para figuras decorativas; <b>25–40 %</b>
-                        para piezas funcionales.</td>
+                     <td><span class="code-num">4.10</span>Densidad de relleno de baja densidad</td>
+                     <td data-label="Qué significa">Porcentaje de estructura interna principal.</td>
+                     <td data-label="Valores sugeridos">
+                        <span class="val-chip">Para empezar: 15 %</span><br>
+                        • <b>Figuras decorativas / bustos:</b> 8 % – 12 %<br>
+                        • <b>Uso general / organizadores:</b> 15 % – 20 %<br>
+                        • <b>Piezas funcionales / resistentes:</b> 25 % – 40 %<br>
+                     <span class="mine"><b>▲ Si subes:</b> más rígida; más gramos y tiempo.</span><span class="mine"><b>▼ Si bajas:</b> ahorra filamento; aguanta menos.</span></td>
                   </tr>
                   <tr>
-                     <td>Relleno multilínea</td>
-                     <td data-label="Qué significa">Refuerza el relleno interno cruzando o combinando pasadas para dar
-                        mayor consistencia estructural.</td>
-                     <td data-label="Consejo práctico">Útil cuando buscas mayor rigidez interna sin tener que subir
-                        demasiado el porcentaje de relleno.</td>
+                     <td><span class="code-num">4.11</span>Relleno multilínea</td>
+                     <td data-label="Qué significa">Imprime el patrón de relleno con varias líneas paralelas por
+                        trayectoria (hasta 10). En Orca mantiene la densidad y el material total definidos; otros
+                        laminadores multiplican las líneas y quedan más densos.</td>
+                     <td data-label="Valores sugeridos">
+                        <span class="val-chip">Para empezar: 1 (una línea)</span><br>
+                        • <b>2–3 líneas:</b> relleno más rígido sin cambiar el porcentaje<br>
+                        • <b>Patrones curvos (Giroide, Panal, Curva de Hilbert):</b> suelen imprimirse más rápido con
+                        más líneas<br>
+                        • <b>Patrones que se cruzan (Rejilla, Triángulos, Cúbico):</b> tardan más; en cada cruce se
+                        extruye de más, no pases de 3 líneas<br>
+                     <span class="mine"><b>▲ Si subes:</b> relleno de líneas más gruesas; en patrones cruzados tarda más.</span><span class="mine"><b>▼ Si bajas:</b> 1 es lo normal y más predecible.</span></td>
                   </tr>
                   <tr>
-                     <td>Patrón de relleno sólido interno</td>
-                     <td data-label="Qué significa">Define la geometría de las zonas internas que el laminador decide
-                        imprimir completamente macizas.</td>
-                     <td data-label="Consejo práctico">Rectilíneo es rápido y estable; <b>Giroide</b> en el relleno
-                        general reparte mejor esfuerzos en todas direcciones.</td>
+                     <td><span class="code-num">4.12</span>Patrón de relleno sólido interno</td>
+                     <td data-label="Qué significa">Patrón de las zonas macizas dentro de la pieza (por ejemplo bajo las
+                        tapas). <b>No es</b> el patrón del relleno general: ése es 4.13, «Patrón de relleno de baja
+                        densidad».</td>
+                     <td data-label="Valores sugeridos">
+                        <span class="val-chip">Para empezar: Rectilíneo</span><br>
+                        • <b>Opciones:</b> Monotónico, Línea monótona, Rectilíneo, Rectilíneo alineado, Concéntrico,
+                        Contorno concéntrico, Espiral interior, Curva de Hilbert, Cuerdas de Arquímedes, Octagrama
+                        (nombres aproximados; el desplegable puede variar)<br>
+                        • <b>Zonas estrechas:</b> con «Detectar relleno sólido interno estrecho» activado usan
+                        Concéntrico<br>
+                     <span class="mine"><b>⇄ Si lo cambias:</b> cambia la dirección y forma de las zonas macizas; Rectilíneo es rápido y seguro.</span></td>
+                  </tr>
+                  <tr>
+                     <td><span class="code-num">4.13</span>Patrón de relleno de baja densidad</td>
+                     <td data-label="Qué significa">Dibujo del relleno general, el que llena el interior. En tu pantalla
+                        aparece entre 4.11 y 4.12, aunque no estaba en tu lista inicial.</td>
+                     <td data-label="Valores sugeridos"><span class="val-chip">Para empezar: Giroide</span><br>
+                        
+                        • <b>Giroide:</b> estructura continua, sin cruces<br>
+                        • <b>Rejilla / Triángulos / Cúbico:</b> las líneas se cruzan y en cada cruce se extruye de más;
+                        se nota a altas velocidades<br>
+                        • <b>Cúbico adaptativo:</b> densidad variable, más cerrada cerca de las paredes<br>
+                        • Orca ofrece además Rectilíneo, Panal, Concéntrico, Curva de Hilbert y otros<br>
+                        • <i>Descripciones generales de uso; el exceso de extrusión en los cruces sí está en la
+                           documentación de Orca.</i><br>
+                     <span class="mine"><b>⇄ Si lo cambias:</b> Giroide resiste en todas direcciones; Rejilla es simple pero la boquilla puede rozar los cruces.</span></td>
                   </tr>
                </tbody>
             </table>
          </section>
 
-         <section class="section" id="velocidad">
-            <h2>5. Velocidad <span class="badge-maya">Ritmo y vibración</span></h2>
-            <p>Controla qué tan rápido se mueve el cabezal en cada parte de la pieza. Más velocidad no siempre significa
-               mejor resultado.</p>
-            <table>
-               <thead>
-                  <tr>
-                     <th>Ajuste</th>
-                     <th>Qué controla</th>
-                     <th>Efecto de aumentarlo</th>
-                  </tr>
-               </thead>
-               <tbody>
-                  <tr>
-                     <td>Primera capa</td>
-                     <td data-label="Qué controla">Velocidad de impresión sobre la cama.</td>
-                     <td data-label="Efecto">Más lento mejora drásticamente la adherencia. No la aceleres sin pruebas.
-                     </td>
-                  </tr>
-                  <tr>
-                     <td>Pared exterior</td>
-                     <td data-label="Qué controla">Perímetro visible externo.</td>
-                     <td data-label="Efecto">Demasiado rápido provoca vibración, ondas (ghosting) y pérdida de brillo
-                        uniforme.</td>
-                  </tr>
-                  <tr>
-                     <td>Pared interior y Relleno</td>
-                     <td data-label="Qué controla">Estructuras ocultas dentro de la pieza.</td>
-                     <td data-label="Efecto">Pueden ir más rápido que la pared exterior para ahorrar tiempo sin dañar
-                        tanto la estética.</td>
-                  </tr>
-                  <tr>
-                     <td>Puentes y voladizos</td>
-                     <td data-label="Qué controla">Tramos en el aire y zonas inclinadas.</td>
-                     <td data-label="Efecto">Conviene bajar velocidad para que el ventilador enfríe el filamento antes
-                        de que cuelgue.</td>
-                  </tr>
-                  <tr>
-                     <td>Aceleración</td>
-                     <td data-label="Qué controla">Qué tan brusco arranca y frena el cabezal.</td>
-                     <td data-label="Efecto">Valores excesivos generan ecos en esquinas y ruido mecánico. Respeta el
-                        perfil de Kobra X.</td>
-                  </tr>
-               </tbody>
-            </table>
-         </section>
-
-         <section class="section" id="soportes">
-            <h2>6. Soportes <span class="badge-maya">Voladizos y partes en el aire</span></h2>
-            <p>Sostienen partes inclinadas o suspendidas para que el plástico no caiga por gravedad.</p>
-            <table>
-               <thead>
-                  <tr>
-                     <th>Parámetro en tu Slicer</th>
-                     <th>Qué significa y qué cambia</th>
-                     <th>Consejo práctico</th>
-                  </tr>
-               </thead>
-               <tbody>
-                  <tr>
-                     <td>Habilitar los soportes</td>
-                     <td data-label="Qué significa">Activa o desactiva la generación automática de estructuras de apoyo.
-                     </td>
-                     <td data-label="Consejo práctico">Actívalos solo si hay voladizos pronunciados o partes en el aire;
-                        siempre dejan una leve marca al retirarlos.</td>
-                  </tr>
-                  <tr>
-                     <td>Tipo</td>
-                     <td data-label="Qué significa">Elige entre soportes tradicionales/normales o tipo árbol/orgánicos.
-                     </td>
-                     <td data-label="Consejo práctico"><b>Árbol</b> rodea figuras orgánicas con menos contacto y ahorro;
-                        <b>Normal</b> sostiene mejor superficies planas grandes.
-                     </td>
-                  </tr>
-                  <tr>
-                     <td>Pendiente máxima</td>
-                     <td data-label="Qué significa">Ángulo límite a partir del cual se crean soportes. Un número mayor
-                        permite más inclinación sin poner soporte.</td>
-                     <td data-label="Consejo práctico">Entre <b>30° y 45°</b> según qué tan bien enfríe tu ventilación;
-                        valores altos reducen soportes pero arriesgan caída.</td>
-                  </tr>
-                  <tr>
-                     <td>Umbral de solapamiento</td>
-                     <td data-label="Qué significa">Ajusta la tolerancia con la que el laminador detecta cuánto
-                        sobresale una capa respecto a la anterior.</td>
-                     <td data-label="Consejo práctico">Úsalo junto con la pendiente para evitar soportes innecesarios en
-                        pequeños rebordes.</td>
-                  </tr>
-                  <tr>
-                     <td>Sólo en la bandeja de impresión</td>
-                     <td data-label="Qué significa">Impide que los soportes nazcan encima de la propia pieza; solo suben
-                        desde la cama.</td>
-                     <td data-label="Consejo práctico"><b>Muy recomendado</b> en figuras para no dejar cicatrices en
-                        zonas visibles como pecho, brazos o bases.</td>
-                  </tr>
-                  <tr>
-                     <td>Capa base/balsa</td>
-                     <td data-label="Qué significa">Crea una base más ancha debajo del soporte para anclarlo firmemente
-                        a la cama.</td>
-                     <td data-label="Consejo práctico">Evita que soportes altos y delgados (como ramas de árbol) se
-                        despeguen a mitad de impresión.</td>
-                  </tr>
-                  <tr>
-                     <td>Interfaz de soporte/balsa</td>
-                     <td data-label="Qué significa">Añade una "rejilla techo" densa justo entre el soporte y la pieza
-                        para que el voladizo apoye plano y se desprenda limpio.</td>
-                     <td data-label="Consejo práctico">Mejora mucho el acabado inferior de la zona soportada y facilita
-                        arrancar el soporte de una sola pieza.</td>
-                  </tr>
-               </tbody>
-            </table>
-         </section>
-
-         <section class="section" id="multimaterial">
-            <h2>7. Multimaterial + ACE 2 Pro <span class="badge-maya">Cambios de color</span></h2>
-            <p>Gestiona los cambios de filamento y limpieza de boquilla cuando imprimes con varios carretes en tu
-               sistema ACE 2 Pro.</p>
+         <!-- SECCIÓN 5 (IMPAR) -->
+         <section class="sec-card sec-odd" id="sec-5">
+            <div class="sec-header">
+               <h2><span class="num-pill">5</span> Velocidad en PLA</h2>
+               <span class="badge-maya">Ritmo y acabado · 5.1 – 5.8</span>
+            </div>
+            <div class="note"><b>Ruta:</b> pestaña <b>Velocidad</b> › grupos <i>Velocidad de la primera capa</i>,
+               <i>Velocidad de otras capas</i>, <i>Velocidad del voladizo</i>, <i>Velocidad de desplazamiento</i>,
+               <i>Aceleración</i>, <i>Jerk(XY)</i> y <i>Avanzado</i>.
+            </div>
+            <p>Aunque la Kobra X es rápida, bajar la velocidad en la pared exterior mejora enormemente el brillo y
+               nitidez del PLA.</p>
             <table>
                <thead>
                   <tr>
                      <th>Parámetro en tu Slicer</th>
                      <th>Qué significa y qué cambia</th>
-                     <th>Consejo práctico</th>
+                     <th>Valores sugeridos</th>
                   </tr>
                </thead>
                <tbody>
                   <tr>
-                     <td>Habilitar</td>
-                     <td data-label="Qué significa">Activa la gestión multicolor/multimaterial para asignar distintas
-                        ranuras del ACE 2 Pro.</td>
-                     <td data-label="Consejo práctico">Verifica siempre que el color en pantalla coincida con la ranura
-                        física cargada.</td>
+                     <td><span class="code-num">5.1</span>Velocidad de la primera capa</td>
+                     <td data-label="Qué significa">Velocidad de lo que se imprime sobre la cama en la primera capa. Una
+                        primera capa más lenta mejora la adherencia y reduce deformaciones. <b>Capa inicial</b> es para
+                        paredes y brim; <b>Relleno de la primera capa</b>, para todo lo demás (sobre todo relleno
+                        sólido); la <b>velocidad de desplazamiento</b> de la primera capa es la de los movimientos sin
+                        extruir (suele ir al 100 % del desplazamiento normal); <b>Número de capas lentas</b> indica
+                        cuántas capas iniciales van más lentas: la velocidad sube de forma lineal hasta la normal a lo
+                        largo de ese número de capas.</td>
+                     <td data-label="Valores sugeridos"><span class="val-chip">Para empezar: 35 mm/s capa inicial · 50 mm/s relleno</span><br>
+                        
+                        • <b>Piezas pequeñas / letras:</b> 25–30 mm/s para asegurar el agarre<br>
+                        • <b>Relleno de la primera capa:</b> si va demasiado rápido aumentan las tensiones, las
+                        deformaciones y los fallos de adherencia<br>
+                     <span class="mine"><b>▲ Si subes:</b> ahorra pocos minutos; riesgo de que se despegue.</span><span class="mine"><b>▼ Si bajas:</b> pega mejor, tarda un poco más.</span></td>
                   </tr>
                   <tr>
-                     <td>Purgar en el relleno de objetos</td>
-                     <td data-label="Qué significa">Usa el interior oculto de la pieza para descargar el color anterior
-                        antes de pasar al nuevo.</td>
-                     <td data-label="Consejo práctico"><b>Ahorra mucho filamento y tiempo</b>. Evítalo solo si usas
-                        filamentos claros o translúcidos donde se transparentaría el interior oscuro.</td>
+                     <td><span class="code-num">5.2</span>Perímetro externo y perímetros pequeños</td>
+                     <td data-label="Qué significa">Velocidad de la pared exterior visible. Imprimirla más lenta que la
+                        interior mejora el acabado y la adherencia entre capas; también la limita la velocidad
+                        volumétrica externa del filamento (<b>0.6</b>). <b>Perímetros pequeños</b> aplica una velocidad
+                        (en % de la del perímetro externo) a las paredes con radio menor que el <b>Umbral</b>; con
+                        umbral 0 se desactiva y esas paredes usan la velocidad normal.</td>
+                     <td data-label="Valores sugeridos"><span class="val-chip">Para empezar: 120 mm/s</span><br>
+                        
+                        • <b>PLA Silk (brillo máximo) o figuras detalladas:</b> 50–80 mm/s<br>
+                        • <b>Piezas funcionales rápidas:</b> 150–200 mm/s<br>
+                        • <b>Perímetros pequeños:</b> 50 % es el valor predeterminado de Orca<br>
+                     <span class="mine"><b>▲ Si subes:</b> más rápido; peor acabado y menos brillo parejo.</span><span class="mine"><b>▼ Si bajas:</b> pared más bonita, tarda más.</span></td>
                   </tr>
                   <tr>
-                     <td>Purgar en los soportes de objetos</td>
-                     <td data-label="Qué significa">Envía parte de la limpieza de color hacia las estructuras de soporte
-                        que luego vas a tirar.</td>
-                     <td data-label="Consejo práctico">Actívalo siempre que uses soportes en multicolor: es material
-                        gratis que reduce la torre de purga.</td>
+                     <td><span class="code-num">5.3</span>Perímetro interno, relleno y soportes</td>
+                     <td data-label="Qué significa">El perímetro interno va más rápido que el externo; Orca recomienda
+                        mantener su caudal bien por debajo del máximo volumétrico para no perder adherencia entre capas.
+                        El relleno poco denso va más rápido que el sólido. El relleno sólido superior suele ir cerca de
+                        la velocidad del perímetro externo para un buen acabado. <b>Relleno de huecos</b> rellena huecos
+                        pequeños. Los soportes, más lentos, se mantienen estables.</td>
+                     <td data-label="Valores sugeridos"><span class="val-chip">Para empezar: 150 mm/s interior y relleno</span><br>
+                        
+                        • Va oculto, así que puede ser rápido, pero la velocidad real queda limitada por la <b>velocidad
+                           volumétrica máxima (0.6)</b>: si pides más caudal del que el filamento admite, aparece
+                        subextrusión<br>
+                     <span class="mine"><b>▲ Si subes:</b> más rápido hasta el límite de caudal; riesgo de huecos.</span><span class="mine"><b>▼ Si bajas:</b> más seguro y lento.</span></td>
+                  </tr>
+                  <tr>
+                     <td><span class="code-num">5.4</span>Voladizos y puentes</td>
+                     <td data-label="Qué significa"><b>Disminuir velocidad en voladizos</b> baja la velocidad según
+                        cuánto sobresale la pared respecto a la capa de abajo. Los cuatro campos (~10 %, 25 %, 50 %, 75
+                        %) dan la velocidad que se alcanza en cada tramo y se mezclan de forma lineal; con 0 se mantiene
+                        la velocidad de la pared. <b>Reducir velocidad en perímetros curvados</b> frena en zonas donde
+                        la pared puede enrollarse hacia arriba; Orca recomienda dejarlo activo salvo que el enfriamiento
+                        sea fuerte o las velocidades bajas, y con velocidades externas altas puede dejar marcas en la
+                        pared. <b>Puente externo</b> suele reducirse para mejorar la calidad; <b>puente interno</b>
+                        suele aumentarse (se da en mm/s o como % del externo; Orca usa 150 % por defecto).</td>
+                     <td data-label="Valores sugeridos"><span class="val-chip">Para empezar: 30 mm/s en puentes</span><br>
+                        
+                        • <b>Voladizos pronunciados:</b> bajar a 20–30 mm/s da tiempo a que el ventilador enfríe el PLA
+                        al 100 %<br>
+                     <span class="mine"><b>▲ Si subes:</b> ahorra tiempo; voladizos caídos.</span><span class="mine"><b>▼ Si bajas:</b> voladizos más limpios, tarda más.</span></td>
+                  </tr>
+                  <tr>
+                     <td><span class="code-num">5.5</span>Velocidad de desplazamiento</td>
+                     <td data-label="Qué significa">Velocidad de la cabeza cuando no extruye. Suele ser más alta que la
+                        de impresión porque no hay que depositar material con cuidado. Demasiado alta puede causar
+                        pérdida de pasos o vibraciones (ringing).</td>
+                     <td data-label="Valores sugeridos"><span class="val-chip">Para empezar: el del perfil Kobra X 0,4</span><br>
+                        
+                        • Orca no da un valor recomendado; parte del perfil de la Kobra X<br>
+                     <span class="mine"><b>▲ Si subes:</b> menos tiempo e hilos; riesgo de vibración.</span><span class="mine"><b>▼ Si bajas:</b> más suave, más hilos.</span></td>
+                  </tr>
+                  <tr>
+                     <td><span class="code-num">5.6</span>Aceleración</td>
+                     <td data-label="Qué significa">Con <b>Impresión normal</b> mayor que 0, Orca sustituye la
+                        aceleración del firmware y limita cada valor al máximo de la impresora; con 0 no envía
+                        aceleraciones y se usa la del firmware (los demás campos dejan de actuar). El externo suele ir
+                        más bajo para mejor calidad, el interno más alto para ir más rápido, la <b>capa inicial</b> baja
+                        para mejorar la adherencia, el sólido superior cerca del externo y los <b>desplazamientos</b>
+                        más altos. <b>Puente</b> es un % de la aceleración del perímetro externo; <b>relleno poco
+                           denso</b> y <b>sólido interno</b> son % de la normal. <b>Activar acel_a_decel</b> (solo
+                        Klipper, activo por defecto) ajusta <code>max_accel_to_decel</code> como el % indicado en
+                        <b>accel_to_decel</b> (por defecto 50 %).
+                     </td>
+                     <td data-label="Valores sugeridos"><span class="val-chip">Para empezar: el del perfil Kobra X 0,4</span><br>
+                        
+                        • <b>Más aceleración:</b> movimientos más rápidos, con más riesgo de vibración (descripción
+                        general de uso)<br>
+                        • <b>Menos aceleración:</b> más suave y mejor acabado, pero más lento<br>
+                        • Orca no documenta qué significa 0 en cada campo individual, solo en «Impresión normal»<br>
+                     <span class="mine"><b>▲ Si subes:</b> más rápido; ondas junto a las esquinas.</span><span class="mine"><b>▼ Si bajas:</b> mejor acabado, más lento.</span></td>
+                  </tr>
+                  <tr>
+                     <td><span class="code-num">5.7</span>Jerk (XY)</td>
+                     <td data-label="Qué significa">Cambio instantáneo de velocidad máximo (mm/s) que la impresora hace
+                        sin acelerar; controla cómo toma las esquinas y los cambios de dirección. Orca lo limita a lo
+                        que permite la impresora y sustituye el del firmware. <b>Alto:</b> esquinas más rápidas, pero
+                        puede causar vibración y ringing. <b>Bajo:</b> esquinas más suaves y mejor acabado, pero más
+                        lento. En «Por defecto», 0 usa el jerk propio de la impresora.</td>
+                     <td data-label="Valores sugeridos"><span class="val-chip">Para empezar: el del perfil Kobra X 0,4</span><br>
+                        
+                        • El perímetro externo suele ir más bajo, el relleno más alto, y la capa inicial más baja para
+                        ayudar a la adherencia<br>
+                     <span class="mine"><b>▲ Si subes:</b> esquinas rápidas, más vibración.</span><span class="mine"><b>▼ Si bajas:</b> esquinas suaves, más lento.</span></td>
+                  </tr>
+                  <tr>
+                     <td><span class="code-num">5.8</span>Suavizado de la tasa de extrusión</td>
+                     <td data-label="Qué significa">Limita lo rápido que puede cambiar el volumen de extrusión (mm³/s²):
+                        crea una rampa de velocidad antes y después de zonas como los voladizos, lo que reduce
+                        abultamientos en las paredes. Importa sobre todo con aceleración y caudal altos. Con 0 está
+                        desactivado; cualquier valor mayor lo activa y desactiva el ajuste de arcos (arc fitting).
+                        Valores demasiado bajos ralentizan la impresión sin mucho beneficio.</td>
+                     <td data-label="Valores sugeridos">
+                        <span class="val-chip">Para empezar: 0 (desactivado)</span><br>
+                        • <b>Si hay abultamientos en paredes:</b> activarlo; Orca sugiere empezar en 60–80 % del máximo
+                        derivado de la aceleración (en el ejemplo de su wiki, 121 mm³/s² a 2000 mm/s²) y bajar 10 % si
+                        siguen<br>
+                     <span class="mine"><b>⇄ Si lo cambias:</b> 0 lo apaga; al activarlo reduce bultos, y un valor muy bajo alarga mucho la impresión.</span></td>
                   </tr>
                </tbody>
             </table>
-            <div class="cards">
-               <div class="card"><b>Contaminación de color</b>Al pasar de negro/oscuro a blanco/amarillo, no recortes la
-                  purga al mínimo o quedarán franjas grisáceas en la pieza.</div>
-               <div class="card"><b>Optimización Kobra X</b>La versión 2.0.0.7 incluye volúmenes de purga optimizados
-                  para PLA/PETG en Kobra X; parte de ese perfil oficial.</div>
+         </section>
+
+         <!-- SECCIÓN 6 (PAR) -->
+         <section class="sec-card sec-even" id="sec-6">
+            <div class="sec-header">
+               <h2><span class="num-pill">6</span> Soportes</h2>
+               <span class="badge-maya">Voladizos y ángulos · 6.1 – 6.7</span>
+            </div>
+            <div class="note"><b>Ruta:</b> pestaña <b>Soportes</b> › grupos <i>Soportes</i> y <i>Filamento de
+                  soporte</i>.</div>
+            <p>Sostienen partes en el aire o muy inclinadas. Con PLA y buena ventilación, la Kobra X aguanta bien
+               inclinaciones moderadas sin soporte.</p>
+            <table>
+               <thead>
+                  <tr>
+                     <th>Parámetro en tu Slicer</th>
+                     <th>Qué significa y qué cambia</th>
+                     <th>Valores sugeridos según pieza</th>
+                  </tr>
+               </thead>
+               <tbody>
+                  <tr>
+                     <td><span class="code-num">6.1</span>Habilitar los soportes</td>
+                     <td data-label="Qué significa">Activa o desactiva la generación automática de apoyos.</td>
+                     <td data-label="Valores sugeridos">
+                        <span class="val-chip">Para empezar: Desactivado (solo si hace falta)</span><br>
+                        • Actívalo solo si ves zonas rojas/azules colgando en la vista previa.<br>
+                     <span class="mine"><b>✔ Si lo activas:</b> sostiene partes al aire; gasta más y deja marcas.</span><span class="mine"><b>✘ Si lo desactivas:</b> ahorra filamento; los voladizos pueden fallar.</span></td>
+                  </tr>
+                  <tr>
+                     <td><span class="code-num">6.2</span>Tipo</td>
+                     <td data-label="Qué significa">Elige la familia de soporte: Normal o Árbol, en modo automático o
+                        manual (pintado a mano). Cada una tiene sus estilos.</td>
+                     <td data-label="Valores sugeridos">
+                        <span class="val-chip">Sugerido: Árbol (auto)</span><br>
+                        • <b>Estilos de Árbol:</b> Orgánico (fusiona ramas), Delgado, Fuerte (voladizos pesados),
+                        Híbrido (parecido a Normal bajo techos grandes)<br>
+                        • <b>Estilos de Normal:</b> Rejilla (más estable) o Ajustado / Snug (menos cicatriz en la
+                        pieza)<br>
+                        • <b>Figuras, brazos, curvas:</b> Árbol · <b>Techos planos grandes o ranuras cuadradas:</b>
+                        Normal o Árbol Híbrido<br>
+                     <span class="mine"><b>⇄ Si lo cambias:</b> Árbol suele gastar menos y marca poco; Normal es más estable bajo techos planos.</span></td>
+                  </tr>
+                  <tr>
+                     <td><span class="code-num">6.3</span>Pendiente máxima</td>
+                     <td data-label="Qué significa">Ángulo, medido desde la horizontal, por debajo del cual el laminador
+                        pone soporte (0° = techo plano, 90° = pared vertical). <b>Subirlo genera soporte en más
+                           voladizos; bajarlo, en menos.</b></td>
+                     <td data-label="Valores sugeridos"><span class="val-chip">Para empezar: 30°</span><br>
+                        
+                        • <b>Más voladizos cubiertos (acabado más limpio, más marcas):</b> subir (por ejemplo
+                        40–45°)<br>
+                        • <b>Confiar en el ventilador al 100 % del PLA:</b> bajar (por ejemplo 25–30°)<br>
+                        • Con tipo Árbol y valor 0, Orca usa 30°<br>
+                        • <i>El comportamiento descrito es el de Orca (ángulo de umbral); confirma con el texto de ayuda
+                           al pasar el cursor sobre el parámetro.</i><br>
+                     <span class="mine"><b>▲ Si subes:</b> más soportes y más gasto.</span><span class="mine"><b>▼ Si bajas:</b> menos soportes; más riesgo de caídas.</span></td>
+                  </tr>
+                  <tr>
+                     <td><span class="code-num">6.4</span>Umbral de solapamiento</td>
+                     <td data-label="Qué significa">Solo se usa cuando el ángulo (6.3) vale 0 y el soporte es Normal.
+                        Pone soporte donde la capa se apoya menos que este porcentaje sobre la capa inferior (relativo
+                        al ancho de línea de la pared exterior). El soporte de Árbol no lo usa.</td>
+                     <td data-label="Valores sugeridos">
+                        <span class="val-chip">Para empezar: sin efecto si 6.3 ≠ 0</span><br>
+                        • <b>Porcentaje menor:</b> solo los voladizos más pronunciados reciben soporte<br>
+                        • <b>Porcentaje mayor:</b> soporte en más voladizos<br>
+                     <span class="mine"><b>▲ Si subes:</b> soporte en más voladizos.</span><span class="mine"><b>▼ Si bajas:</b> solo en los más fuertes.</span></td>
+                  </tr>
+                  <tr>
+                     <td><span class="code-num">6.5</span>Sólo en la bandeja de impresión</td>
+                     <td data-label="Qué significa">No crea soporte sobre la superficie de la pieza; todos nacen en la
+                        cama.</td>
+                     <td data-label="Valores sugeridos">
+                        <span class="val-chip">Para empezar: Activado (Sí)</span><br>
+                        • <b>Figuras y modelos visibles:</b> Activado (no mancha el cuerpo)<br>
+                        • <b>Voladizos que quedan sobre otra parte de la pieza:</b> no recibirán soporte; desactívalo si
+                        los necesitas<br>
+                     <span class="mine"><b>✔ Si lo activas:</b> no marca la pieza y gasta menos.</span><span class="mine"><b>✘ Si lo desactivas:</b> también sostiene voladizos sobre la propia pieza.</span></td>
+                  </tr>
+                  <tr>
+                     <td><span class="code-num">6.6</span>Capa base/balsa</td>
+                     <td data-label="Qué significa">Filamento con el que se imprime la base del soporte (y la balsa). En
+                        «Por defecto» usa el mismo filamento de la pieza.</td>
+                     <td data-label="Valores sugeridos">
+                        <span class="val-chip">Para empezar: Por defecto</span><br>
+                        • <b>Una ranura concreta del ACE 2 Pro:</b> imprime los soportes con otro filamento o color<br>
+                        • Si defines un filamento de interfaz (6.7), la capa inferior de interfaz que toca el cuerpo del
+                        soporte se imprime con el filamento de la base<br>
+                        • <i>Está en el grupo «Filamento de soporte» (en Orca: Support/raft base).</i><br>
+                     <span class="mine"><b>⇄ Si lo cambias:</b> otro filamento permite ahorrar el color que necesitas, pero agrega cambios y purga.</span></td>
+                  </tr>
+                  <tr>
+                     <td><span class="code-num">6.7</span>Interfaz de soporte/balsa</td>
+                     <td data-label="Qué significa">Filamento de la interfaz: la capa de contacto entre el soporte y la
+                        pieza.</td>
+                     <td data-label="Valores sugeridos">
+                        <span class="val-chip">Para empezar: Por defecto</span><br>
+                        • Un filamento de interfaz distinto, con la base en «Por defecto», cuenta como dos
+                        materiales<br>
+                        • Las capas de interfaz y la <b>distancia Z superior</b> son otros ajustes (Soportes, modo
+                        Avanzado) que no están en tu lista. Regla práctica: distancia Z cercana a la altura de capa; más
+                        distancia = se separa fácil pero peor acabado en la cara apoyada<br>
+                        • <i>Está en el grupo «Filamento de soporte» (en Orca: Support/raft interface).</i><br>
+                     <span class="mine"><b>⇄ Si lo cambias:</b> otro material o color en el contacto puede facilitar el retiro, pero agrega cambios y purga.</span></td>
+                  </tr>
+               </tbody>
+            </table>
+         </section>
+
+         <!-- SECCIÓN 7 (IMPAR) -->
+         <section class="sec-card sec-odd" id="sec-7">
+            <div class="sec-header">
+               <h2><span class="num-pill">7</span> Multimaterial + ACE 2 Pro</h2>
+               <span class="badge-maya">Cambios de color · 7.1 – 7.3</span>
+            </div>
+            <div class="note"><b>Ruta:</b> pestaña <b>Multimaterial</b> › grupos <i>Torre de Purga</i> y <i>Opciones de
+                  purgado de filamento</i>.</div>
+            <p>Controla la limpieza entre cambios de carrete en tu sistema <b>ACE 2 Pro</b>.</p>
+            <table>
+               <thead>
+                  <tr>
+                     <th>Parámetro en tu Slicer</th>
+                     <th>Qué significa y qué cambia</th>
+                     <th>Valores sugeridos según colores</th>
+                  </tr>
+               </thead>
+               <tbody>
+                  <tr>
+                     <td><span class="code-num">7.1</span>Habilitar (torre de purga)</td>
+                     <td data-label="Qué significa">Activa la torre de purga: limpia el residuo de la boquilla y
+                        estabiliza la presión tras cada cambio de filamento. Sin ella, los ajustes 7.2 y 7.3 no hacen
+                        nada.</td>
+                     <td data-label="Valores sugeridos">
+                        <span class="val-chip">Activado en piezas multicolor</span><br>
+                        • Asigna cada ranura del ACE 2 Pro y confirma que todas sean PLA<br>
+                        • Ajustes de la torre: ancho, volumen de purga (45 mm³ por defecto en Orca) y, en modo Avanzado,
+                        ancho de brim de la torre, tipo de pared y puntos de salto<br>
+                        • <i>Confirmado en tu pantalla: «Habilitar» está en el grupo «Torre de Purga». Mientras esté
+                           apagado, 7.2 y 7.3 aparecen en gris.</i><br>
+                     <span class="mine"><b>✔ Si lo activas:</b> cambios de color limpios; gasta más filamento.</span><span class="mine"><b>✘ Si lo desactivas:</b> ahorra, pero puede mezclar colores.</span></td>
+                  </tr>
+                  <tr>
+                     <td><span class="code-num">7.2</span>Purgar en el relleno de objetos</td>
+                     <td data-label="Qué significa">Tras un cambio de filamento, purga dentro del relleno de las piezas.
+                        Si las paredes son translúcidas, el relleno mezclado se ve a través. Requiere 7.1 activado.</td>
+                     <td data-label="Valores sugeridos">
+                        <span class="val-chip">Depende del color de las paredes</span><br>
+                        • <b>Paredes opacas (negro, azul, rojo, gris):</b> Activado, no se nota<br>
+                        • <b>PLA blanco, amarillo o translúcido:</b> Desactivado si vas a purgar un color oscuro dentro,
+                        o se verá sombra por fuera<br>
+                     <span class="mine"><b>✔ Si lo activas:</b> menos desperdicio.</span><span class="mine"><b>✘ Si lo desactivas:</b> colores más limpios, más desperdicio.</span></td>
+                  </tr>
+                  <tr>
+                     <td><span class="code-num">7.3</span>Purgar en los soportes de objetos</td>
+                     <td data-label="Qué significa">Purga el cambio de color dentro de los soportes de la pieza.
+                        Requiere 7.1 activado y que la pieza tenga soportes.</td>
+                     <td data-label="Valores sugeridos">
+                        <span class="val-chip">Para empezar: Activado</span><br>
+                        • Los soportes se desechan, así que no importa que salgan manchados de color<br>
+                     <span class="mine"><b>✔ Si lo activas:</b> aprovecha la purga en los soportes.</span><span class="mine"><b>✘ Si lo desactivas:</b> la purga va a la torre: más desperdicio.</span></td>
+                  </tr>
+               </tbody>
+            </table>
+         </section>
+
+         <!-- SECCIÓN 8 (PAR) -->
+         <section class="sec-card sec-even" id="sec-8">
+            <div class="sec-header">
+               <h2><span class="num-pill">8</span> Otros (Adherencia y Piel rugosa)</h2>
+               <span class="badge-maya">Extras · 8.1 – 8.13</span>
+            </div>
+            <div class="note"><b>Ruta:</b> pestaña <b>Otros</b> › grupos <i>Falda</i>, <i>Borde de adherencia</i>,
+               <i>Ajustes especiales</i> y <i>Piel rugosa</i>.
+            </div>
+            <p>Parámetros de sujeción a la cama, modos especiales y valores exactos para lograr texturas con <b>Piel
+                  rugosa (Fuzzy skin)</b>.</p>
+            <table>
+               <thead>
+                  <tr>
+                     <th>Parámetro en tu Slicer</th>
+                     <th>Qué significa y qué cambia</th>
+                     <th>Valores sugeridos según acabado</th>
+                  </tr>
+               </thead>
+               <tbody>
+                  <tr>
+                     <td><span class="code-num">8.1</span>Bucles de la falda (Skirt)</td>
+                     <td data-label="Qué significa">Líneas alrededor sin tocar la pieza para purgar presión y verificar
+                        nivelación antes de empezar.</td>
+                     <td data-label="Valores sugeridos">
+                        <span class="val-chip">Para empezar: 1 – 2 bucles</span> (distancia 3–5 mm de la pieza).<br>
+                        • Si usas <i>Brim (8.3)</i>, puedes dejar la falda en 0 o 1 bucle.<br>
+                     <span class="mine"><b>▲ Si subes:</b> purga más antes de empezar; más gasto.</span><span class="mine"><b>▼ Si bajas:</b> ahorra; con 0 no hay falda.</span></td>
+                  </tr>
+                  <tr>
+                     <td><span class="code-num">8.2</span>Altura de falda</td>
+                     <td data-label="Qué significa">Cuántas capas sube esa línea perimetral.</td>
+                     <td data-label="Valores sugeridos">
+                        <span class="val-chip">Estándar PLA: 1 capa</span><br>
+                        • En PLA no hace falta subirla (solo se sube a toda la altura en ABS/ASA como escudo
+                        térmico).<br>
+                     <span class="mine"><b>▲ Si subes:</b> falda más alta, protege de corrientes; gasta más.</span><span class="mine"><b>▼ Si bajas:</b> 1 capa basta para PLA.</span></td>
+                  </tr>
+                  <tr>
+                     <td><span class="code-num">8.3</span>Tipo de borde de adherencia (Brim)</td>
+                     <td data-label="Qué significa">Ala pegada al borde inferior de la pieza para evitar esquinas
+                        levantadas o caídas de piezas altas.</td>
+                     <td data-label="Valores sugeridos">
+                        <span class="val-chip">Para empezar: Automático</span><br>
+                        • <b>Opciones en tu slicer:</b> Automático, Oreja de ratón, Pintado, Solo borde de adherencia
+                        exterior, Solo borde de adherencia interior, Borde de adherencia exterior e interior, Sin borde
+                        de adherencia<br>
+                        • <b>Cajas con esquinas afiladas:</b> Oreja de ratón o exterior<br>
+                        • <b>Piezas altas con base pequeña:</b> Borde exterior<br>
+                        • Con Oreja de ratón, el ancho (8.4) pasa a ser el radio de cada oreja<br>
+                     <span class="mine"><b>⇄ Si lo cambias:</b> con borde agarra mejor y hay que recortarlo; sin borde ahorra.</span></td>
+                  </tr>
+                  <tr>
+                     <td><span class="code-num">8.4</span>Ancho del borde de adherencia</td>
+                     <td data-label="Qué significa">Distancia entre la pieza y la línea de brim más externa. Más ancho =
+                        más adherencia, más material y más trabajo al quitarlo.</td>
+                     <td data-label="Valores sugeridos">
+                        <span class="val-chip">Estándar cuando se usa: 5 mm</span><br>
+                        • <b>Adherencia ligera / fácil de quitar:</b> 3 – 4 mm<br>
+                        • <b>Piezas altas o delgadas difíciles:</b> 6 – 8 mm<br>
+                        • <b>Separación brim–pieza (modo Avanzado):</b> mayor separación = se quita más fácil, pero
+                        agarra menos; 0,10–0,15 mm es un punto de partida<br>
+                     <span class="mine"><b>▲ Si subes:</b> más agarre y más gasto.</span><span class="mine"><b>▼ Si bajas:</b> fácil de quitar, menos agarre.</span></td>
+                  </tr>
+                  <tr>
+                     <td><span class="code-num">8.5</span>Secuencia de impresión</td>
+                     <td data-label="Qué significa"><b>Por capa:</b> todas las piezas avanzan capa a capa. <b>Por
+                           objeto:</b> termina una pieza completa antes de pasar a la siguiente; puede alargar el tiempo
+                        total y pide más espacio entre piezas.</td>
+                     <td data-label="Valores sugeridos">
+                        <span class="val-chip">Para empezar: Por capa</span><br>
+                        • <b>Lotes de piezas bajas y separadas:</b> Por objeto (ver sección 9); revisa la altura libre
+                        del cabezal de tu Kobra X<br>
+                     <span class="mine"><b>⇄ Si lo cambias:</b> Por capa es lo seguro; Por objeto evita hilos entre piezas, con riesgo de choque.</span></td>
+                  </tr>
+                  <tr>
+                     <td><span class="code-num">8.6</span>Vaso en espiral</td>
+                     <td data-label="Qué significa">Convierte el modelo en una sola pared que sube en espiral continua,
+                        con capas inferiores sólidas: sin costura, sin relleno y sin tapa superior.</td>
+                     <td data-label="Valores sugeridos">
+                        <span class="val-chip">Para empezar: Desactivado</span><br>
+                        • <b>Floreros, pantallas de lámpara, botes huecos:</b> Activado; con boquilla de 0,4 mm sube el
+                        ancho de línea exterior a 0,60 mm para que quede firme<br>
+                        • Exige el modo de timelapse Tradicional (8.7)<br>
+                     <span class="mine"><b>✔ Si lo activas:</b> una sola pared: muy rápido y ligero, poco resistente.</span><span class="mine"><b>✘ Si lo desactivas:</b> impresión normal.</span></td>
+                  </tr>
+                  <tr>
+                     <td><span class="code-num">8.7</span>Timelapse</td>
+                     <td data-label="Qué significa">Video acelerado: se toma una foto tras cada capa.</td>
+                     <td data-label="Valores sugeridos">
+                        <span class="val-chip">Para empezar: Tradicional</span><br>
+                        • <b>Tradicional:</b> si el cabezal se aparta para la foto depende del G-code de timelapse de la
+                        impresora<br>
+                        • <b>Suave (Smooth):</b> tras cada capa el cabezal va al canal de descarga y la capa siguiente
+                        empieza en la torre de purga para limpiar fugas; por eso <b>requiere torre de purga</b> y no
+                        admite «Por objeto» con varias piezas<br>
+                        • El vaso en espiral exige Tradicional<br>
+                        • <i>En tu pantalla aparece «Tradicional»; en Orca es una función pensada para impresoras Bambu,
+                           así que el efecto real depende de tu Kobra X.</i><br>
+                     <span class="mine"><b>⇄ Si lo cambias:</b> Tradicional no añade purga; Suave da video más limpio, pero usa torre y gasta más.</span></td>
+                  </tr>
+                  <tr>
+                     <td><span class="code-num">8.8</span>Piel rugosa (Fuzzy skin)</td>
+                     <td data-label="Qué significa">Elige en qué paredes se aplica la textura: Ninguno (apagado),
+                        Contorno, Agujeros, Contorno y agujeros, Solo pintado o Todas las paredes. Alarga el tiempo de
+                        impresión y altera un poco las medidas.</td>
+                     <td data-label="Valores sugeridos">
+                        <span class="val-chip">Para empezar: Ninguno</span><br>
+                        • <b>Macetas, empuñaduras, rocas, carcasas tipo plástico moldeado:</b> Contorno<br>
+                        • <b>Solo pintado:</b> marcas las zonas con la herramienta de pintura<br>
+                        • <b>Todas las paredes:</b> efecto más fuerte, con laminado y tiempos mucho mayores<br>
+                     <span class="mine"><b>⇄ Si lo cambias:</b> al aplicarla disimula capas; tarda más y cambia un poco las medidas.</span></td>
+                  </tr>
+                  <tr>
+                     <td><span class="code-num">8.9</span>Modo generador de piel rugosa</td>
+                     <td data-label="Qué significa">Cómo se genera la textura. <b>Desplazamiento:</b> mueve el cabezal
+                        de lado; patrón nítido, pero debilita la pared, abre poros y ralentiza. <b>Extrusión:</b> varía
+                        el caudal a lo largo de la trayectoria; sin pérdida de velocidad ni poros, pero con un efecto
+                        más suave (aprox. la mitad). <b>Combinado:</b> patrón marcado con paredes firmes, más rápido que
+                        Desplazamiento.</td>
+                     <td data-label="Valores sugeridos">
+                        <span class="val-chip">Elige según el uso</span><br>
+                        • <b>Piezas que deben aguantar:</b> Extrusión o Combinado<br>
+                        • <b>Textura muy marcada:</b> Desplazamiento<br>
+                        • Extrusión y Combinado requieren el generador de paredes <b>Arachne</b>, y en ellos las líneas
+                        no bajan de ~23 % de la altura de capa<br>
+                     <span class="mine"><b>⇄ Si lo cambias:</b> Desplazamiento marca más; Extrusión es más suave; Combinado queda en medio.</span></td>
+                  </tr>
+                  <tr>
+                     <td><span class="code-num">8.10</span>Tipo de ruido de la piel difusa</td>
+                     <td data-label="Qué significa">Patrón con el que se reparte la aspereza.</td>
+                     <td data-label="Valores sugeridos">
+                        <span class="val-chip">Punto de partida: Clásico o Perlin</span><br>
+                        • <b>Clásico:</b> grueso e irregular<br>
+                        • <b>Perlin:</b> suave y natural<br>
+                        • <b>Billow:</b> más aglomerado<br>
+                        • <b>Ridged Multifractal:</b> afilado, tipo piedra<br>
+                        • <b>Voronoi:</b> parches celulares<br>
+                        • <b>Ripple:</b> ondas regulares (tiene 3 ajustes extra: ondas por capa, desfase y capas entre
+                        desfases)<br>
+                     <span class="mine"><b>⇄ Si lo cambias:</b> cambia el dibujo de la textura: Clásico irregular, Perlin suave, Voronoi en celdas.</span></td>
+                  </tr>
+                  <tr>
+                     <td><span class="code-num">8.11</span>Distancia entre puntos de superficie rugosa</td>
+                     <td data-label="Qué significa">Separación media entre los puntos de muestreo. Menor número = más
+                        detalle y más cálculo; mayor = grano más grueso.</td>
+                     <td data-label="Valores sugeridos">
+                        <span class="val-chip">Predeterminado en tu slicer: 0,8 mm</span><br>
+                        • <b>Acabado gamuza / mate fino:</b> 0,15 – 0,20 mm<br>
+                        • <b>Textura piedra / arenisca gruesa:</b> 0,40 – 0,60 mm<br>
+                        • El predeterminado (0,8 mm) ya da un grano grueso y visible<br>
+                     <span class="mine"><b>▲ Si subes:</b> grano más grueso, menos tiempo.</span><span class="mine"><b>▼ Si bajas:</b> grano fino, más cálculo y tiempo.</span></td>
+                  </tr>
+                  <tr>
+                     <td><span class="code-num">8.12</span>Espesor de superficie rugosa</td>
+                     <td data-label="Qué significa">Desplazamiento lateral máximo en mm. Mantenlo menor o cercano al
+                        ancho de línea de la pared exterior (≈ 0,4 mm); por encima solo ensancha las partes anchas.</td>
+                     <td data-label="Valores sugeridos">
+                        <span class="val-chip">Predeterminado en tu slicer: 0,3 mm</span><br>
+                        • <b>Acabado gamuza / mate fino:</b> 0,10 – 0,15 mm<br>
+                        • <b>Agarre táctil / roca marcada:</b> 0,30 – 0,40 mm<br>
+                     <span class="mine"><b>▲ Si subes:</b> textura más marcada, medidas menos exactas.</span><span class="mine"><b>▼ Si bajas:</b> textura sutil.</span></td>
+                  </tr>
+                  <tr>
+                     <td><span class="code-num">8.13</span>Aplicar superficie difusa en la primera capa</td>
+                     <td data-label="Qué significa">Aplica la textura también a la capa pegada a la cama. Puede afectar
+                        la adherencia y el contacto con la cama.</td>
+                     <td data-label="Valores sugeridos">
+                        <span class="val-chip">Para empezar: Desactivado (No)</span><br>
+                        • Mantén la primera capa lisa para asegurar la adherencia<br>
+                     <span class="mine"><b>✔ Si lo activas:</b> textura abajo; puede despegarse.</span><span class="mine"><b>✘ Si lo desactivas:</b> primera capa lisa y firme.</span></td>
+                  </tr>
+               </tbody>
+            </table>
+            <div class="note"><b>Otros ajustes del grupo Falda en tu pantalla:</b> <b>Tipo de falda</b> (Combinado: una
+               falda rodea todas las piezas, es lo habitual; «Por objeto» da una falda a cada pieza y se recomienda con
+               la secuencia «Por objeto»). <b>Longitud mínima de extrusión</b> (0 = desactivado; útil si la impresora no
+               hace línea de purga). <b>Distancia de falda</b> (hueco entre la falda y el brim o la pieza). <b>Punto de
+                  inicio</b> (grados desde el centro de la pieza; 0° = derecha, sube en sentido antihorario).
+               <b>Velocidad de falda</b> (0 = usa la del relleno de la primera capa, y la de soportes en capas
+               superiores). <b>Protector contra corrientes de aire</b> (convierte la falda en un muro alto; sirve sobre
+               todo con ABS/ASA). <b>Un solo bucle después de la primera capa</b> (gasta menos pero el protector queda
+               más frágil). <br><span class="mine">Para empezar: 1 bucle, 1 capa, tipo Combinado y 2 mm de distancia.</span>
             </div>
          </section>
 
-         <section class="section" id="otros">
-            <h2>8. Otros <span class="badge-maya">Adherencia, modos y piel rugosa</span></h2>
-            <p>Opciones auxiliares de sujeción a la cama, modos especiales de trayectoria y acabados texturizados.</p>
-            <table>
-               <thead>
-                  <tr>
-                     <th>Parámetro en tu Slicer</th>
-                     <th>Qué significa y qué cambia</th>
-                     <th>Consejo práctico</th>
-                  </tr>
-               </thead>
-               <tbody>
-                  <tr>
-                     <td>Bucles de la falda (Skirt)</td>
-                     <td data-label="Qué significa">Líneas dibujadas alrededor de la pieza sin tocarla. Sirven para
-                        cebar la boquilla y comprobar que el flujo sale parejo.</td>
-                     <td data-label="Consejo práctico"><b>1 o 2 bucles</b> bastan para verificar la primera capa antes
-                        de que empiece el modelo.</td>
-                  </tr>
-                  <tr>
-                     <td>Altura de falda</td>
-                     <td data-label="Qué significa">Define cuántas capas de altura sube esa pared perimetral alrededor
-                        del modelo.</td>
-                     <td data-label="Consejo práctico">Normalmente se deja en <b>1 capa</b>; subirla solo se usa como
-                        escudo térmico en materiales sensibles a corrientes de aire.</td>
-                  </tr>
-                  <tr>
-                     <td>Tipo de borde de adherencia (Brim)</td>
-                     <td data-label="Qué significa">Añade un ala plana pegada al contorno de la base para evitar que las
-                        esquinas se levanten (<i>warping</i>).</td>
-                     <td data-label="Consejo práctico">Úsalo en piezas altas, bases estrechas o esquinas afiladas; se
-                        recorta al terminar.</td>
-                  </tr>
-                  <tr>
-                     <td>Ancho del borde de adherencia</td>
-                     <td data-label="Qué significa">Anchura en milímetros de esa ala de sujeción.</td>
-                     <td data-label="Consejo práctico"><b>4 a 8 mm</b> da excelente agarre sin hacer difícil su limpieza
-                        posterior.</td>
-                  </tr>
-                  <tr>
-                     <td>Secuencia de impresión</td>
-                     <td data-label="Qué significa">Elige entre imprimir <b>Por capa</b> (todas las piezas a la vez) o
-                        <b>Por objeto</b> (termina una pieza entera antes de iniciar la siguiente).
-                     </td>
-                     <td data-label="Consejo práctico">Ver sección 10: <i>Por objeto</i> exige dejar bastante espacio
-                        libre para que el cabezal no choque con piezas ya terminadas.</td>
-                  </tr>
-                  <tr>
-                     <td>Vaso en espiral</td>
-                     <td data-label="Qué significa">Imprime una sola pared continua subiendo en espiral sin costura ni
-                        relleno ni tapa superior.</td>
-                     <td data-label="Consejo práctico">Ideal para floreros, pantallas de lámpara o recipientes huecos
-                        rápidos.</td>
-                  </tr>
-                  <tr>
-                     <td>Timelapse</td>
-                     <td data-label="Qué significa">Captura fotogramas capa por capa para crear un video acelerado de la
-                        impresión.</td>
-                     <td data-label="Consejo práctico">Ten en cuenta que apartar el cabezal para la foto puede alargar
-                        tiempos o dejar pequeños hilillos si no está bien retraído.</td>
-                  </tr>
-                  <tr>
-                     <td>Piel rugosa (Fuzzy skin)</td>
-                     <td data-label="Qué significa">Hace vibrar ligeramente el trazo exterior para crear una textura
-                        granulada tipo gamuza, piedra o moldeado.</td>
-                     <td data-label="Consejo práctico"><b>Oculta por completo las líneas de capa</b> y la costura; ideal
-                        para bases, mangos o esculturas estilo roca.</td>
-                  </tr>
-                  <tr>
-                     <td>Modo generador de piel rugosa</td>
-                     <td data-label="Qué significa">Define en qué paredes se aplica la textura (solo paredes exteriores,
-                        todas las paredes, etc.).</td>
-                     <td data-label="Consejo práctico">Usa <b>Solo paredes exteriores</b> para no afectar tolerancias
-                        internas ni gastar tiempo extra dentro.</td>
-                  </tr>
-                  <tr>
-                     <td>Tipo de ruido de la piel difusa</td>
-                     <td data-label="Qué significa">Cambia el patrón matemático de aleatoriedad del granulado (Clásico,
-                        Perlin, etc.).</td>
-                     <td data-label="Consejo práctico">Prueba en una pieza pequeña si buscas un grano más orgánico o más
-                        uniforme.</td>
-                  </tr>
-                  <tr>
-                     <td>Distancia entre puntos de superficie rugosa</td>
-                     <td data-label="Qué significa">Separación entre cada micro-desplazamiento del cabezal. Menor
-                        distancia = textura más fina y densa.</td>
-                     <td data-label="Consejo práctico">Valores típicos alrededor de <b>0,2–0,4 mm</b>.</td>
-                  </tr>
-                  <tr>
-                     <td>Espesor de superficie rugosa</td>
-                     <td data-label="Qué significa">Profundidad o relieve hacia afuera/adentro del granulado.</td>
-                     <td data-label="Consejo práctico"><b>0,15–0,3 mm</b> da un acabado táctil muy agradable sin
-                        deformar detalles principales.</td>
-                  </tr>
-                  <tr>
-                     <td>Aplicar superficie difusa en la primera capa</td>
-                     <td data-label="Qué significa">Decide si la capa pegada a la cama también lleva textura rugosa o se
-                        mantiene lisa.</td>
-                     <td data-label="Consejo práctico"><b>Déjalo desactivado</b> para no perder superficie de contacto
-                        ni adhesión en la base.</td>
-                  </tr>
-               </tbody>
-            </table>
-         </section>
-
-         <section class="section" id="filamento">
-            <h2>9. Filamento y temperatura</h2>
-            <table>
-               <thead>
-                  <tr>
-                     <th>Ajuste</th>
-                     <th>Qué controla</th>
-                     <th>Señales de alerta</th>
-                  </tr>
-               </thead>
-               <tbody>
-                  <tr>
-                     <td>Temperatura de boquilla</td>
-                     <td data-label="Qué controla">Funde el filamento para extruirlo.</td>
-                     <td data-label="Señales de alerta">Muy baja: capas débiles o saltos. Muy alta: hilos, goteo y
-                        detalles derretidos.</td>
-                  </tr>
-                  <tr>
-                     <td>Temperatura de cama</td>
-                     <td data-label="Qué controla">Mantiene la base adherida durante la impresión.</td>
-                     <td data-label="Señales de alerta">Muy baja: esquinas levantadas. Muy alta: deformación en la base
-                        (pie de elefante).</td>
-                  </tr>
-                  <tr>
-                     <td>Ventilador de pieza</td>
-                     <td data-label="Qué controla">Solidifica rápido el plástico recién depositado.</td>
-                     <td data-label="Señales de alerta">Clave en PLA para voladizos y puentes limpios; en PETG se modera
-                        para no perder unión entre capas.</td>
-                  </tr>
-                  <tr>
-                     <td>Retracción y Flujo</td>
-                     <td data-label="Qué controla">Retracción evita hilos al viajar; flujo regula el volumen exacto
-                        extruido.</td>
-                     <td data-label="Señales de alerta">Calibra antes de moverlos y nunca copies retracciones de otra
-                        impresora diferente.</td>
-                  </tr>
-               </tbody>
-            </table>
-            <div class="warn"><b>Humedad del filamento:</b> si escuchas chasquidos al extruir, ves burbujas o muchos
-               hilos repentinos, seca el carrete en el ACE 2 Pro antes de culpar a la temperatura.</div>
-         </section>
-
-         <section class="section" id="secuencial">
-            <h2>10. Imprimir por objeto / secuencial</h2>
+         <!-- SECCIÓN 9 (IMPAR) -->
+         <section class="sec-card sec-odd" id="sec-9">
+            <div class="sec-header">
+               <h2><span class="num-pill">9</span> Imprimir por objeto / secuencial</h2>
+               <span class="badge-maya">Modos 9.1 – 9.2</span>
+            </div>
+            <div class="note"><b>Ruta:</b> pestaña <b>Otros</b> › grupo <i>Ajustes especiales</i> › Secuencia de
+               impresión.</div>
             <ul>
-               <li><b>Por capas (estándar):</b> construye una capa de cada pieza y sube de nivel; es el modo más seguro.
-               </li>
-               <li><b>Por objeto (secuencial):</b> termina una pieza completa en altura antes de pasar a la siguiente.
-               </li>
+               <li><b><span class="code-num">9.1</span>Por capa (estándar):</b> todas las piezas avanzan una capa a la
+                  vez; es el modo más habitual y el más seguro para piezas altas.</li>
+               <li><b><span class="code-num">9.2</span>Por objeto (secuencial):</b> termina una pieza completa antes de
+                  pasar a la siguiente. Útil para que cada pieza se enfríe por separado o para evitar hilos entre
+                  piezas; puede alargar el tiempo total y pide más espacio entre modelos.</li>
+               <li><b><span class="code-num">9.3</span>Orden dentro de la capa (modo Avanzado):</b> define en qué orden
+                  se visitan las piezas. <i>Por defecto</i>: camino cerrado más corto; <i>Según la lista de objetos</i>:
+                  sin optimizar; <i>Serpiente</i>: filas en zigzag, bueno para cuadrículas de piezas pequeñas; <i>El
+                     mejor de todos</i>: evalúa todas las estrategias, más lento al laminar.</li>
             </ul>
-            <div class="warn"><b>Cuidado con colisiones:</b> al imprimir por objeto, el cabezal o el carro pueden
-               golpear una pieza ya terminada si están muy cerca o son muy altas. Respeta siempre los círculos de
-               exclusión en pantalla.</div>
+            <div class="warn"><b>Cuidado con colisiones:</b> respeta siempre los círculos de exclusión en el laminador y
+               no superes la altura libre del cabezal de la Kobra X. Con multicolor y torre de purga, deja «Por capa»:
+               no pude confirmar en la documentación cómo se combinan «Por objeto» y la torre, así que atiende a los
+               avisos del laminador.</div>
          </section>
 
-         <section class="section" id="figuras">
-            <h2>11. Punto de partida según tu proyecto</h2>
+         <!-- SECCIÓN 10 (PAR) -->
+         <section class="sec-card sec-even" id="sec-10">
+            <div class="sec-header">
+               <h2><span class="num-pill">10</span> Recetas listas para PLA en Kobra X</h2>
+               <span class="badge-maya">Perfiles 10.1 – 10.4</span>
+            </div>
             <div class="cards">
-               <div class="card"><b>Figura de colección con detalle</b>Altura de capa <b>0,12–0,16 mm</b>, costura
-                  alineada atrás, soportes tipo árbol solo en bandeja y 3 bucles de perímetro.</div>
-               <div class="card"><b>Pieza funcional resistente</b><b>4–5 bucles de perímetro</b>, relleno giroide al
-                  25–35 %, perímetro preciso activado y orientación favorable a la carga.</div>
-               <div class="card"><b>Figura multicolor en ACE 2 Pro</b>Purgar en relleno y en soportes activado, perfil
-                  oficial Kobra X v2.0.0.7 y revisión de torre de purga en vista previa.</div>
-               <div class="card"><b>Maceta, base o escultura texturizada</b>Activa <b>Piel rugosa</b> (0,3 mm distancia
-                  / 0,2 mm espesor), sin aplicar en la primera capa.</div>
+               <div class="card">
+                  <b><span class="code-num">10.1</span>Figura de colección (Máxima calidad PLA)</b>
+                  • <b>3.1</b> Altura de capa: <b>0,12 – 0,16 mm</b> (<b>3.2</b> 1ª capa 0,20 mm)<br>
+                  • <b>4.1</b> Bucles de perímetro: <b>3</b> · <b>4.10</b> Relleno: <b>10 % Giroide</b><br>
+                  • <b>3.3</b> Costura: <b>Trasera</b> · <b>5.2</b> Pared ext.: <b>70–90 mm/s</b><br>
+                  • <b>6.2</b> Soportes: <b>Árbol</b> · <b>6.3</b> pendiente: valor del perfil (subirla pone soporte en
+                  más voladizos) · <b>6.5</b> solo bandeja
+               </div>
+               <div class="card">
+                  <b><span class="code-num">10.2</span>Pieza funcional resistente en PLA / PLA+</b>
+                  • <b>3.1</b> Altura de capa: <b>0,20 mm</b> · <b>3.4</b> Perímetro preciso: <b>Activado</b><br>
+                  • <b>4.1</b> Bucles de perímetro: <b>4 – 5</b> · <b>4.2/4.6</b> Cubierta sup./inf.: <b>5 / 4
+                     capas</b><br>
+                  • <b>4.10</b> Relleno: <b>25 – 35 % Giroide</b><br>
+                  • <b>0.1</b> Temp. boquilla: <b>215 – 220 °C</b> (mejora fusión entre capas)
+               </div>
+               <div class="card">
+                  <b><span class="code-num">10.3</span>Multicolor en PLA con ACE 2 Pro</b>
+                  • <b>7.1</b> Habilitar torre de purga: <b>Activado</b> (sin ella 7.2 y 7.3 no actúan)<br>
+                  • <b>3.1</b> Altura de capa: <b>0,20 mm</b> (capas más finas = más capas y más cambios de color)<br>
+                  • <b>7.3</b> Purgar en soportes: <b>Activado</b><br>
+                  • <b>7.2</b> Purgar en relleno: <b>Activado</b> (excepto con PLA Blanco/Claro)<br>
+                  • Brim de la torre: <b>ancho propio</b> en Multimaterial (modo Avanzado), distinto de 8.4
+               </div>
+               <div class="card">
+                  <b><span class="code-num">10.4</span>Acabado "Gamuza / Piedra" sin líneas visibles</b>
+                  • <b>3.1</b> Altura de capa: <b>0,20 mm</b> · <b>3.3</b> Costura: <b>Aleatoria</b><br>
+                  • <b>8.8</b> Piel rugosa: <b>Contorno</b> · <b>8.9</b> Modo: <b>Extrusión</b> o <b>Combinado</b>
+                  (requiere Arachne)<br>
+                  • Finura gamuza: <b>8.11</b> Dist. <b>0,20 mm</b> / <b>8.12</b> Espesor <b>0,12 mm</b><br>
+                  • Estilo roca: <b>8.11</b> Dist. <b>0,40 mm</b> / <b>8.12</b> Espesor <b>0,30 mm</b> (<b>8.13</b> 1ª
+                  capa lisa)
+               </div>
             </div>
          </section>
 
-         <section class="section" id="fallos">
-            <h2>12. Diagnóstico rápido de problemas</h2>
+         <!-- SECCIÓN 11 (IMPAR) -->
+         <section class="sec-card sec-odd" id="sec-11">
+            <div class="sec-header">
+               <h2><span class="num-pill">11</span> Diagnóstico rápido de problemas en PLA</h2>
+               <span class="badge-maya">Soluciones 11.1 – 11.5</span>
+            </div>
             <table>
                <thead>
                   <tr>
                      <th>Síntoma</th>
-                     <th>Qué revisar primero</th>
+                     <th>Ajuste numérico a corregir</th>
                   </tr>
                </thead>
                <tbody>
                   <tr>
-                     <td>La pieza se despega</td>
-                     <td data-label="Qué revisar primero">Limpieza de placa, Altura de la primera capa, temperatura de
-                        cama y Ancho del borde de adherencia (Brim).</td>
+                     <td><span class="code-num">11.1</span>La pieza se despega o levanta esquinas</td>
+                     <td data-label="Solución">Limpia placa PEI con agua y jabón, pon <b>0.2 Cama: 60–65 °C</b>, <b>3.2
+                           1ª capa: 0,24 mm</b> a <b>5.1 30 mm/s</b> y activa <b>8.4 Brim de 5–8 mm</b>.</td>
                   </tr>
                   <tr>
-                     <td>Huecos o marcas en la tapa superior</td>
-                     <td data-label="Qué revisar primero">Capas de la cubierta superior, Espesor mínimo superior,
-                        Densidad de superficie superior (100 %) y relleno.</td>
+                     <td><span class="code-num">11.2</span>Huecos o marcas en la tapa superior</td>
+                     <td data-label="Solución">Sube <b>4.2 Capas cubierta superior a 5–6</b> (<b>4.3</b> mín. <b>0,8–1,0
+                           mm</b>) y verifica <b>4.4 Densidad sup. al 100 %</b>.</td>
                   </tr>
                   <tr>
-                     <td>Soportes difíciles de quitar o dejan marca</td>
-                     <td data-label="Qué revisar primero">Tipo árbol, Sólo en la bandeja de impresión, Interfaz de
-                        soporte y orientación del modelo.</td>
+                     <td><span class="code-num">11.3</span>Soportes difíciles de quitar o dejan marca</td>
+                     <td data-label="Solución">Cambia a <b>6.2 Tipo Árbol</b> (o Normal Ajustado), activa <b>6.5 Sólo en
+                           bandeja</b> y revisa la <b>distancia Z superior</b> (Soportes, modo Avanzado): cerca de la
+                        altura de capa se separa fácil; más cerca de 0 se pega.</td>
                   </tr>
                   <tr>
-                     <td>Color contaminado al cambiar en ACE 2 Pro</td>
-                     <td data-label="Qué revisar primero">Volumen de purga (especialmente de oscuro a claro) y
-                        desactivar purga en relleno si el filamento es translúcido.</td>
+                     <td><span class="code-num">11.4</span>Color contaminado al cambiar en ACE 2 Pro</td>
+                     <td data-label="Solución">Desactiva <b>7.2 Purgar en relleno</b> si el color nuevo es
+                        blanco/amarillo y sube el multiplicador de purga un 15–20 %.</td>
                   </tr>
                   <tr>
-                     <td>Líneas de capa o costura muy notorias</td>
-                     <td data-label="Qué revisar primero">Posición de la costura atrás/alineada, reducir Altura de la
-                        capa o activar Piel rugosa en piezas orgánicas.</td>
+                     <td><span class="code-num">11.5</span>Hilos finos (telarañas) en PLA</td>
+                     <td data-label="Solución">Baja <b>0.1 boquilla 5 °C</b> (ej. de 215 a 205 °C), verifica <b>0.4
+                           retracción en 0,8 mm</b> y seca el carrete (PLA: 45–50 °C durante 6–8 h; no uses 65 °C). Si baja la temperatura aparece subextrusión, sube la velocidad
+                        volumétrica solo después de calibrarla (<b>13.2</b>).</td>
                   </tr>
                </tbody>
             </table>
          </section>
 
-         <section class="section" id="glosario">
-            <h2>13. Glosario esencial</h2>
+         <!-- SECCIÓN 12 (PAR) -->
+         <section class="sec-card sec-even" id="sec-12">
+            <div class="sec-header">
+               <h2><span class="num-pill">12</span> Glosario esencial</h2>
+               <span class="badge-maya">Conceptos 12.1 – 12.8</span>
+            </div>
             <table>
                <tbody>
                   <tr>
-                     <td>Laminado / Slicing</td>
+                     <td><span class="code-num">12.1</span>Laminado / Slicing</td>
                      <td data-label="Definición">Conversión del modelo 3D en capas e instrucciones G-code para la
                         impresora.</td>
                   </tr>
                   <tr>
-                     <td>Perímetro / Wall</td>
-                     <td data-label="Definición">Contorno exterior que da forma y resistencia principal a la pieza.</td>
+                     <td><span class="code-num">12.2</span>Perímetro / Wall</td>
+                     <td data-label="Definición">Contorno exterior (<b>4.1</b>) que da forma y resistencia principal a
+                        la pieza.</td>
                   </tr>
                   <tr>
-                     <td>Voladizo / Overhang</td>
-                     <td data-label="Definición">Parte inclinada que sobresale en el aire y requiere buena ventilación o
-                        soporte.</td>
+                     <td><span class="code-num">12.3</span>Voladizo / Overhang</td>
+                     <td data-label="Definición">Parte inclinada que sobresale en el aire y requiere buena ventilación
+                        (<b>0.3</b>) o soporte (<b>6.1</b>).</td>
                   </tr>
                   <tr>
-                     <td>Brim / Skirt</td>
-                     <td data-label="Definición"><i>Brim</i> toca la pieza para sujetarla; <i>Skirt</i> la rodea sin
-                        tocarla para purgar flujo al inicio.</td>
+                     <td><span class="code-num">12.4</span>Brim / Skirt</td>
+                     <td data-label="Definición"><i>Brim (8.3)</i> toca la pieza para sujetarla; <i>Skirt (8.1)</i> la
+                        rodea sin tocarla para purgar flujo al inicio.</td>
                   </tr>
                   <tr>
-                     <td>Fuzzy Skin</td>
-                     <td data-label="Definición">Piel rugosa: micro-vibración intencional en la pared exterior para dar
-                        textura y ocultar capas.</td>
+                     <td><span class="code-num">12.5</span>Fuzzy Skin</td>
+                     <td data-label="Definición">Piel rugosa (<b>8.8</b>): micro-vibración intencional en la pared
+                        exterior para dar textura y ocultar capas.</td>
+                  </tr>
+                  <tr>
+                     <td><span class="code-num">12.6</span>Velocidad volumétrica máxima</td>
+                     <td data-label="Definición">Caudal máximo (mm³/s) que el hotend puede fundir con un filamento;
+                        limita la velocidad real (<b>0.6</b>, <b>13.2</b>).</td>
+                  </tr>
+                  <tr>
+                     <td><span class="code-num">12.7</span>Torre de purga (Prime tower)</td>
+                     <td data-label="Definición">Estructura donde la boquilla se limpia tras cada cambio de filamento
+                        (<b>7.1</b>).</td>
+                  </tr>
+                  <tr>
+                     <td><span class="code-num">12.8</span>Avance de presión (Pressure Advance)</td>
+                     <td data-label="Definición">Compensa la presión acumulada en la boquilla para tener esquinas y
+                        arranques de línea limpios (<b>13.3</b>).</td>
                   </tr>
                </tbody>
             </table>
          </section>
 
-         <section class="section" id="fuentes">
-            <h2>14. Fuentes oficiales y consulta</h2>
+         <!-- SECCIÓN 13 (IMPAR) -->
+         <section class="sec-card sec-odd" id="sec-13">
+            <div class="sec-header">
+               <h2><span class="num-pill">13</span> Calibración del filamento</h2>
+               <span class="badge-maya">Orden recomendado · 13.1 – 13.5</span>
+            </div>
+            <p>Cada carrete o marca de PLA se comporta distinto. La guía de calibración de OrcaSlicer propone repetir
+               estas pruebas para cada filamento nuevo y en este orden. Se encuentran en el menú <b>Calibración</b> del
+               laminador (si tu versión de Anycubic Slicer Next lo incluye); la página de la Kobra X indica que admite
+               calibración de avance de presión y de flujo.</p>
+            <table>
+               <thead>
+                  <tr>
+                     <th>Calibración</th>
+                     <th>Qué mide</th>
+                     <th>Si el valor queda bajo / alto</th>
+                  </tr>
+               </thead>
+               <tbody>
+                  <tr>
+                     <td><span class="code-num">13.1</span>Temperatura</td>
+                     <td data-label="Qué mide">Busca la temperatura que mejor equilibra unión entre capas, brillo y
+                        ausencia de hilos (<b>0.1</b>).</td>
+                     <td data-label="Bajo / alto"><b>Baja:</b> capas poco unidas, subextrusión.<br><b>Alta:</b> hilos,
+                        goteo, pérdida de detalle.</td>
+                  </tr>
+                  <tr>
+                     <td><span class="code-num">13.2</span>Velocidad volumétrica máxima</td>
+                     <td data-label="Qué mide">Busca el caudal límite del hotend con ese filamento (<b>0.6</b>), para
+                        que las velocidades de la sección 5 sean realistas.</td>
+                     <td data-label="Bajo / alto"><b>Límite bajo:</b> impresión más lenta de lo posible.<br><b>Límite
+                           alto:</b> subextrusión, capas débiles, clics.</td>
+                  </tr>
+                  <tr>
+                     <td><span class="code-num">13.3</span>Avance de presión (Pressure Advance)</td>
+                     <td data-label="Qué mide">Ajusta la compensación de la presión en la boquilla para esquinas y
+                        arranques de línea limpios.</td>
+                     <td data-label="Bajo / alto"><b>Bajo:</b> esquinas abultadas.<br><b>Alto:</b> esquinas redondeadas
+                        y huecos al inicio de cada línea.</td>
+                  </tr>
+                  <tr>
+                     <td><span class="code-num">13.4</span>Relación de flujo (Flow Ratio)</td>
+                     <td data-label="Qué mide">Afina la cantidad de filamento extruido para medidas y adherencia entre
+                        capas correctas (<b>0.5</b>).</td>
+                     <td data-label="Bajo / alto"><b>Bajo:</b> huecos entre líneas.<br><b>Alto:</b> exceso de material,
+                        bordes abultados, tapa rugosa.</td>
+                  </tr>
+                  <tr>
+                     <td><span class="code-num">13.5</span>Retracción</td>
+                     <td data-label="Qué mide">Reduce los hilos entre zonas (<b>0.4</b>). Los valores por defecto suelen
+                        bastar; si la calibras, hazlo después de 13.3 y 13.4.</td>
+                     <td data-label="Bajo / alto"><b>Baja:</b> hilos.<br><b>Alta:</b> atascos o huecos al reanudar la
+                        extrusión.</td>
+                  </tr>
+               </tbody>
+            </table>
+            <div class="note"><b>Avanzadas (opcionales, sobre todo tras cambios de hardware):</b> Cornering, Input
+               Shaping, VFA y Avance de presión adaptativo. <b>Tolerancia</b> se hace al final, para medir la exactitud
+               dimensional. Los efectos de valores bajos y altos son descripciones generales de uso, no extractos de la
+               documentación.</div>
+         </section>
+
+         <!-- SECCIÓN 14 (PAR) -->
+         <section class="sec-card sec-even" id="sec-14">
+            <div class="sec-header">
+               <h2><span class="num-pill">14</span> Fuentes oficiales y consulta</h2>
+               <span class="badge-maya">Documentación</span>
+            </div>
             <ul>
                <li><a href="https://help.anycubic.com/en/software-and-app" target="_blank" rel="noopener">Anycubic Wiki
                      — Software and App</a>: portal oficial de software, guías y parámetros.</li>
@@ -1278,9 +1965,45 @@
                <li><a href="https://help.anycubic.com/en/software-and-app/new-page-anycubic-slicer-beta%28orca-version%29/anycubic-slicer-next-%28orca-version%29-update-record"
                      target="_blank" rel="noopener">Registro oficial de actualizaciones</a>: historial de versiones y
                   cambios.</li>
-            </ul>
-            <p class="small muted">Guía unificada para Anycubic Kobra X + ACE 2 Pro. Puedes guardar este archivo HTML y
-               abrirlo sin conexión en iPhone, tablet o PC.</p>
+               <li><a href="https://www.orcaslicer.com/wiki/print_settings/support/support_settings_support"
+                     target="_blank" rel="noopener">OrcaSlicer — Ajustes de soporte</a> y <a
+                     href="https://www.orcaslicer.com/wiki/print_settings/support/support_settings_filament.html"
+                     target="_blank" rel="noopener">filamento de soporte</a>: ángulo, solapamiento, base e interfaz.
+               </li>
+               <li><a href="https://www.orcaslicer.com/wiki/print_settings/others/others_settings_fuzzy_skin"
+                     target="_blank" rel="noopener">OrcaSlicer — Piel rugosa</a>, <a
+                     href="https://www.orcaslicer.com/wiki/print_settings/others/others_settings_brim" target="_blank"
+                     rel="noopener">borde (brim)</a> y <a
+                     href="https://www.orcaslicer.com/wiki/print_settings/others/others_settings_special_mode"
+                     target="_blank" rel="noopener">modos especiales</a>: secuencia, vaso en espiral y timelapse.</li>
+               <li><a href="https://www.orcaslicer.com/wiki/print_settings/strength/strength_settings_infill"
+                     target="_blank" rel="noopener">OrcaSlicer — Relleno</a>: densidad, patrones y relleno multilínea.
+               </li>
+               <li><a href="https://www.orcaslicer.com/wiki/print_settings/multimaterial/multimaterial_settings_prime_tower?h=prim"
+                     target="_blank" rel="noopener">OrcaSlicer — Torre de purga</a> y <a
+                     href="https://www.orcaslicer.com/wiki/print_settings/multimaterial/multimaterial_settings_flush_options"
+                     target="_blank" rel="noopener">opciones de purga</a>.</li>
+               <li><a href="https://www.orcaslicer.com/wiki/guides/calibration_guide" target="_blank"
+                     rel="noopener">OrcaSlicer — Guía de calibración</a>: orden de las pruebas.</li>
+               <li><a href="https://www.orcaslicer.com/wiki/print_settings/speed/speed_settings_other_layers_speed"
+                     target="_blank" rel="noopener">OrcaSlicer — Velocidad de otras capas</a>, <a
+                     href="https://www.orcaslicer.com/wiki/print_settings/speed/speed_settings_overhang_speed"
+                     target="_blank" rel="noopener">voladizos y puentes</a>, <a
+                     href="https://www.orcaslicer.com/wiki/print_settings/speed/speed_settings_initial_layer_speed"
+                     target="_blank" rel="noopener">primera capa</a>, <a
+                     href="https://www.orcaslicer.com/wiki/print_settings/speed/speed_settings_jerk_xy" target="_blank"
+                     rel="noopener">jerk</a>, <a
+                     href="https://www.orcaslicer.com/wiki/print_settings/speed/speed_settings_advanced" target="_blank"
+                     rel="noopener">suavizado de extrusión</a>, <a
+                     href="https://github.com/OrcaSlicer/OrcaSlicer/wiki/speed_settings_acceleration" target="_blank"
+                     rel="noopener">aceleración</a> y <a
+                     href="https://www.orcaslicer.com/wiki/print_settings/others/others_settings_skirt" target="_blank"
+                     rel="noopener">falda</a>.</li>
+               <li><a href="https://store.anycubic.com/products/kobra-x-combo" target="_blank" rel="noopener">Anycubic
+                     Kobra X Combo</a>: especificaciones y ACE 2 Pro.</li>
+            <li><a href="https://cdn.shopify.com/s/files/1/0927/1086/3166/files/ANYCUBIC_TDS_PLA_V3.0_890a9c93-2a3c-4eea-a464-698e8f7e695e.pdf?v=1758540954" target="_blank" rel="noopener">Ficha técnica Anycubic PLA</a> y <a href="https://3d.nice-cdn.com/upload/file/ANYCUBIC_TDS_PLA_HS_V3.0.pdf" target="_blank" rel="noopener">PLA High Speed</a>: temperaturas, secado, flujo y caudal.</li></ul>
+            <p class="small muted">Guía Maestra v5 para Anycubic Kobra X + ACE 2 Pro (Enfoque PLA). Puedes guardar este
+               archivo HTML y abrirlo sin conexión en iPhone 17, tablet o PC.</p>
          </section>
       </article>
    </main>
@@ -1288,8 +2011,11 @@
    <a href="#top" class="back-top" aria-label="Volver arriba">↑ Arriba</a>
 
    <footer>
-      Guía Maestra Anycubic Slicer Next · Kobra X + ACE 2 Pro · Diseño Azul Maya Responsivo · PC · Tablet · iPhone
+      Guía Maestra Anycubic Slicer Next v5 · Kobra X + ACE 2 Pro · Numeración X.Y · Encabezados Fijos · Azul Maya
    </footer>
+<script>
+(function(){var b=document.querySelector('.mobile-bar');function f(){if(b.offsetHeight)document.documentElement.style.setProperty('--mobile-bar-h',b.offsetHeight+'px')}addEventListener('resize',f);f()})();
+</script>
 </body>
 
 </html>
